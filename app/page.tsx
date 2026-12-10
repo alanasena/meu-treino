@@ -6,6 +6,7 @@ import { Dados, Registro } from "@/lib/tipos";
 import { carregarCatalogo, melhorGif, limparCatalogoAntigo } from "@/lib/catalogo";
 import { INSTRUCOES } from "@/lib/treinoPadrao";
 import { FOTOS } from "@/lib/fotos";
+import { demoPeloNome } from "@/lib/demonstracoes";
 import Inicio from "@/components/Inicio";
 import Treinando, { Resumo } from "@/components/Treinando";
 import Calendario from "@/components/Calendario";
@@ -19,6 +20,12 @@ import Assistente from "@/components/Assistente";
 import { aplicarTema, lerAjustes } from "@/lib/ajustes";
 import RegistrarOffline from "@/components/RegistrarOffline";
 import { IconeHalter, IconeCalendario, IconeLista, IconeTrofeu, IconeGrafico } from "@/components/Icones";
+
+const POSTERIOR_ANTIGO =
+  "Em pé, apoie o calcanhar à frente com a ponta do pé pra cima. Leve o quadril pra trás com a coluna reta até sentir alongar atrás da coxa e volte.";
+
+const TRICEPS_ANTIGO =
+  "Halter seguro com as duas mãos atrás da cabeça. Estique os braços pra cima mantendo os cotovelos apontados pra frente e volte.";
 
 type Aba = "inicio" | "treino" | "constancia" | "evolucao" | "conquistas" | "meus" | "ajustes" | "assistente";
 
@@ -34,6 +41,12 @@ export default function Home() {
       for (const x of [...t.exercicios, ...t.mobilidade]) {
         x.instrucoes ??= INSTRUCOES[x.nome] ?? "";
         x.fotos ??= FOTOS[x.nome];
+        // ilustrações novas (início e fim), ligadas pelo nome exato da ficha
+        if (x.demo === undefined) x.demo = demoPeloNome(x.nome)?.id;
+        // mobilidade de posterior trocou de variação: texto antigo vira o novo
+        if (x.nome === "Mobilidade dinâmica de posterior" && x.instrucoes === POSTERIOR_ANTIGO) x.instrucoes = INSTRUCOES[x.nome];
+        // tríceps francês é feito na polia: texto antigo (com halter) vira o novo
+        if (x.nome === "Tríceps francês" && x.instrucoes === TRICEPS_ANTIGO) x.instrucoes = INSTRUCOES[x.nome];
       }
     }
     // prêmio antigo (só texto) vira o prêmio do mês atual
@@ -46,7 +59,7 @@ export default function Home() {
 
     // Acha o GIF de cada item UMA vez e guarda só o ID. Depois disso o app não
     // chama mais a API pra esses itens. Se a API estiver fora, tenta na próxima vez.
-    const pendentes = d.treinos.flatMap((t) => [...t.exercicios, ...t.mobilidade]).filter((x) => !x.gif && !x.semGif && x.busca);
+    const pendentes = d.treinos.flatMap((t) => [...t.exercicios, ...t.mobilidade]).filter((x) => !x.demo && !x.gif && !x.semGif && x.busca);
     if (pendentes.length) {
       carregarCatalogo()
         .then((lista) =>
@@ -55,7 +68,7 @@ export default function Home() {
             const novo = structuredClone(atual);
             for (const t of novo.treinos) {
               for (const x of [...t.exercicios, ...t.mobilidade]) {
-                if (x.gif || x.semGif || !x.busca) continue;
+                if (x.demo || x.gif || x.semGif || !x.busca) continue;
                 const achado = melhorGif(lista, x.busca);
                 if (achado) x.gif = achado.id;
                 else x.semGif = true; // mostra as instruções em texto

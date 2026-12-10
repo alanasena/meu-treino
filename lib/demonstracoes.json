@@ -1,0 +1,930 @@
+[
+ {
+  "id": 1,
+  "exercicio": "Mobilidade de quadril 90/90",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "90/90: troque o lado lentamente, com as mãos apoiadas se precisar.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/01_mobilidade_de_quadril_90_90/inicio.webp",
+  "inicioTam": [
+   604,
+   600
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/01_mobilidade_de_quadril_90_90/fim.webp",
+  "fimTam": [
+   601,
+   600
+  ]
+ },
+ {
+  "id": 2,
+  "exercicio": "Mobilidade dinâmica de posterior",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "Variação discreta: mãos no quadril, calcanhar à frente, sem varredura dos braços.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/02_mobilidade_dinamica_de_posterior/inicio.webp",
+  "inicioTam": [
+   592,
+   335
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/02_mobilidade_dinamica_de_posterior/fim.webp",
+  "fimTam": [
+   593,
+   335
+  ]
+ },
+ {
+  "id": 3,
+  "exercicio": "Good morning sem peso",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/03_good_morning_sem_peso/inicio.webp",
+  "inicioTam": [
+   592,
+   336
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/03_good_morning_sem_peso/fim.webp",
+  "fimTam": [
+   593,
+   336
+  ]
+ },
+ {
+  "id": 4,
+  "exercicio": "Mobilidade de adutores",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/04_mobilidade_de_adutores/inicio.webp",
+  "inicioTam": [
+   592,
+   293
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/04_mobilidade_de_adutores/fim.webp",
+  "fimTam": [
+   593,
+   293
+  ]
+ },
+ {
+  "id": 5,
+  "exercicio": "Ponte de glúteos",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/05_ponte_de_gluteos/inicio.webp",
+  "inicioTam": [
+   535,
+   356
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/05_ponte_de_gluteos/fim.webp",
+  "fimTam": [
+   537,
+   356
+  ]
+ },
+ {
+  "id": 6,
+  "exercicio": "Rotação torácica",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/06_rotacao_toracica/inicio.webp",
+  "inicioTam": [
+   535,
+   325
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/06_rotacao_toracica/fim.webp",
+  "fimTam": [
+   537,
+   325
+  ]
+ },
+ {
+  "id": 7,
+  "exercicio": "Circundução dos ombros",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "Movimento circular contínuo; as posições são referências.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/07_circunducao_dos_ombros/inicio.webp",
+  "inicioTam": [
+   535,
+   378
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/07_circunducao_dos_ombros/fim.webp",
+  "fimTam": [
+   537,
+   378
+  ]
+ },
+ {
+  "id": 8,
+  "exercicio": "Wall slides",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/08_wall_slides/inicio.webp",
+  "inicioTam": [
+   535,
+   364
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/08_wall_slides/fim.webp",
+  "fimTam": [
+   537,
+   364
+  ]
+ },
+ {
+  "id": 9,
+  "exercicio": "Flexão escapular",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "Movimento pequeno: cotovelos permanecem estendidos.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/09_flexao_escapular/inicio.webp",
+  "inicioTam": [
+   536,
+   315
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/09_flexao_escapular/fim.webp",
+  "fimTam": [
+   536,
+   315
+  ]
+ },
+ {
+  "id": 10,
+  "exercicio": "Rotação externa dos ombros",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/10_rotacao_externa_dos_ombros/inicio.webp",
+  "inicioTam": [
+   536,
+   411
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/10_rotacao_externa_dos_ombros/fim.webp",
+  "fimTam": [
+   536,
+   411
+  ]
+ },
+ {
+  "id": 11,
+  "exercicio": "Mobilidade de tornozelo",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/11_mobilidade_de_tornozelo/inicio.webp",
+  "inicioTam": [
+   536,
+   386
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/11_mobilidade_de_tornozelo/fim.webp",
+  "fimTam": [
+   536,
+   386
+  ]
+ },
+ {
+  "id": 12,
+  "exercicio": "Agachamento profundo dinâmico",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "Variante de mobilidade squat-to-stand.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/12_agachamento_profundo_dinamico/inicio.webp",
+  "inicioTam": [
+   536,
+   310
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/12_agachamento_profundo_dinamico/fim.webp",
+  "fimTam": [
+   536,
+   310
+  ]
+ },
+ {
+  "id": 13,
+  "exercicio": "Avanço dinâmico com rotação",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/13_avanco_dinamico_com_rotacao/inicio.webp",
+  "inicioTam": [
+   529,
+   354
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/13_avanco_dinamico_com_rotacao/fim.webp",
+  "fimTam": [
+   530,
+   354
+  ]
+ },
+ {
+  "id": 14,
+  "exercicio": "Agachamento sem peso",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/14_agachamento_sem_peso/inicio.webp",
+  "inicioTam": [
+   529,
+   360
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/14_agachamento_sem_peso/fim.webp",
+  "fimTam": [
+   530,
+   360
+  ]
+ },
+ {
+  "id": 15,
+  "exercicio": "Gato-vaca",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/15_gato_vaca/inicio.webp",
+  "inicioTam": [
+   529,
+   310
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/15_gato_vaca/fim.webp",
+  "fimTam": [
+   530,
+   310
+  ]
+ },
+ {
+  "id": 16,
+  "exercicio": "Mobilidade escapular",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "Variante de círculos dos ombros/escápulas.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/16_mobilidade_escapular/inicio.webp",
+  "inicioTam": [
+   529,
+   385
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/16_mobilidade_escapular/fim.webp",
+  "fimTam": [
+   530,
+   385
+  ]
+ },
+ {
+  "id": 17,
+  "exercicio": "Mobilidade dinâmica de dorsais",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/17_mobilidade_dinamica_de_dorsais/inicio.webp",
+  "inicioTam": [
+   589,
+   351
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/17_mobilidade_dinamica_de_dorsais/fim.webp",
+  "fimTam": [
+   590,
+   351
+  ]
+ },
+ {
+  "id": 18,
+  "exercicio": "Mobilidade do flexor do quadril",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/18_mobilidade_do_flexor_do_quadril/inicio.webp",
+  "inicioTam": [
+   589,
+   368
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/18_mobilidade_do_flexor_do_quadril/fim.webp",
+  "fimTam": [
+   590,
+   368
+  ]
+ },
+ {
+  "id": 19,
+  "exercicio": "Circundução de quadril em quatro apoios",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "Faça um círculo com o joelho, não apenas elevação lateral.",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/19_circunducao_de_quadril_em_quatro_apoios/inicio.webp",
+  "inicioTam": [
+   589,
+   283
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/19_circunducao_de_quadril_em_quatro_apoios/fim.webp",
+  "fimTam": [
+   590,
+   283
+  ]
+ },
+ {
+  "id": 20,
+  "exercicio": "Ponte unilateral",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/20_ponte_unilateral/inicio.webp",
+  "inicioTam": [
+   589,
+   275
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/20_ponte_unilateral/fim.webp",
+  "fimTam": [
+   590,
+   275
+  ]
+ },
+ {
+  "id": 21,
+  "exercicio": "Abdução deitada",
+  "grupo": "01_mobilidades_e_ativacoes",
+  "observacao": "",
+  "inicio": "/demonstracoes/01_mobilidades_e_ativacoes/21_abducao_deitada/inicio.webp",
+  "inicioTam": [
+   593,
+   277
+  ],
+  "fim": "/demonstracoes/01_mobilidades_e_ativacoes/21_abducao_deitada/fim.webp",
+  "fimTam": [
+   593,
+   277
+  ]
+ },
+ {
+  "id": 22,
+  "exercicio": "Stiff com barra",
+  "grupo": "02_segunda_posterior_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/02_segunda_posterior_e_gluteos/22_stiff_com_barra/inicio.webp",
+  "inicioTam": [
+   593,
+   387
+  ],
+  "fim": "/demonstracoes/02_segunda_posterior_e_gluteos/22_stiff_com_barra/fim.webp",
+  "fimTam": [
+   593,
+   387
+  ]
+ },
+ {
+  "id": 23,
+  "exercicio": "Elevação pélvica",
+  "grupo": "02_segunda_posterior_e_gluteos",
+  "observacao": "Usado segunda e sexta (elevação pélvica pesada).",
+  "inicio": "/demonstracoes/02_segunda_posterior_e_gluteos/23_elevacao_pelvica/inicio.webp",
+  "inicioTam": [
+   593,
+   305
+  ],
+  "fim": "/demonstracoes/02_segunda_posterior_e_gluteos/23_elevacao_pelvica/fim.webp",
+  "fimTam": [
+   593,
+   305
+  ]
+ },
+ {
+  "id": 24,
+  "exercicio": "Cadeira flexora",
+  "grupo": "02_segunda_posterior_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/02_segunda_posterior_e_gluteos/24_cadeira_flexora/inicio.webp",
+  "inicioTam": [
+   593,
+   318
+  ],
+  "fim": "/demonstracoes/02_segunda_posterior_e_gluteos/24_cadeira_flexora/fim.webp",
+  "fimTam": [
+   593,
+   318
+  ]
+ },
+ {
+  "id": 25,
+  "exercicio": "Mesa flexora",
+  "grupo": "02_segunda_posterior_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/02_segunda_posterior_e_gluteos/25_mesa_flexora/inicio.webp",
+  "inicioTam": [
+   533,
+   353
+  ],
+  "fim": "/demonstracoes/02_segunda_posterior_e_gluteos/25_mesa_flexora/fim.webp",
+  "fimTam": [
+   533,
+   353
+  ]
+ },
+ {
+  "id": 26,
+  "exercicio": "Panturrilha sentada",
+  "grupo": "02_segunda_posterior_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/02_segunda_posterior_e_gluteos/26_panturrilha_sentada/inicio.webp",
+  "inicioTam": [
+   533,
+   367
+  ],
+  "fim": "/demonstracoes/02_segunda_posterior_e_gluteos/26_panturrilha_sentada/fim.webp",
+  "fimTam": [
+   533,
+   367
+  ]
+ },
+ {
+  "id": 27,
+  "exercicio": "Desenvolvimento com halteres",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/27_desenvolvimento_com_halteres/inicio.webp",
+  "inicioTam": [
+   533,
+   382
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/27_desenvolvimento_com_halteres/fim.webp",
+  "fimTam": [
+   533,
+   382
+  ]
+ },
+ {
+  "id": 28,
+  "exercicio": "Supino inclinado com halteres",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/28_supino_inclinado_com_halteres/inicio.webp",
+  "inicioTam": [
+   533,
+   310
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/28_supino_inclinado_com_halteres/fim.webp",
+  "fimTam": [
+   533,
+   310
+  ]
+ },
+ {
+  "id": 29,
+  "exercicio": "Elevação lateral",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/29_elevacao_lateral/inicio.webp",
+  "inicioTam": [
+   537,
+   356
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/29_elevacao_lateral/fim.webp",
+  "fimTam": [
+   536,
+   356
+  ]
+ },
+ {
+  "id": 30,
+  "exercicio": "Supino reto na máquina",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/30_supino_reto_na_maquina/inicio.webp",
+  "inicioTam": [
+   537,
+   344
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/30_supino_reto_na_maquina/fim.webp",
+  "fimTam": [
+   536,
+   344
+  ]
+ },
+ {
+  "id": 31,
+  "exercicio": "Elevação lateral na polia",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/31_elevacao_lateral_na_polia/inicio.webp",
+  "inicioTam": [
+   537,
+   360
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/31_elevacao_lateral_na_polia/fim.webp",
+  "fimTam": [
+   536,
+   360
+  ]
+ },
+ {
+  "id": 32,
+  "exercicio": "Tríceps corda",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/32_triceps_corda/inicio.webp",
+  "inicioTam": [
+   537,
+   362
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/32_triceps_corda/fim.webp",
+  "fimTam": [
+   536,
+   362
+  ]
+ },
+ {
+  "id": 33,
+  "exercicio": "Tríceps francês na polia",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/33_triceps_frances_na_polia/inicio.webp",
+  "inicioTam": [
+   536,
+   436
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/33_triceps_frances_na_polia/fim.webp",
+  "fimTam": [
+   536,
+   436
+  ]
+ },
+ {
+  "id": 34,
+  "exercicio": "Abdominal na polia",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "Mantenha o quadril estável; movimento vem do tronco, sem sentar sobre os calcanhares.",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/34_abdominal_na_polia/inicio.webp",
+  "inicioTam": [
+   536,
+   423
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/34_abdominal_na_polia/fim.webp",
+  "fimTam": [
+   536,
+   423
+  ]
+ },
+ {
+  "id": 35,
+  "exercicio": "Elevação de pernas",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/35_elevacao_de_pernas/inicio.webp",
+  "inicioTam": [
+   536,
+   315
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/35_elevacao_de_pernas/fim.webp",
+  "fimTam": [
+   536,
+   315
+  ]
+ },
+ {
+  "id": 36,
+  "exercicio": "Prancha abdominal",
+  "grupo": "03_terca_superiores_e_abdomen",
+  "observacao": "Prancha: a segunda imagem é a posição de sustentação, não uma repetição.",
+  "inicio": "/demonstracoes/03_terca_superiores_e_abdomen/36_prancha_abdominal/inicio.webp",
+  "inicioTam": [
+   536,
+   238
+  ],
+  "fim": "/demonstracoes/03_terca_superiores_e_abdomen/36_prancha_abdominal/fim.webp",
+  "fimTam": [
+   536,
+   238
+  ]
+ },
+ {
+  "id": 37,
+  "exercicio": "Agachamento livre",
+  "grupo": "04_quarta_quadriceps_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/04_quarta_quadriceps_e_gluteos/37_agachamento_livre/inicio.webp",
+  "inicioTam": [
+   593,
+   349
+  ],
+  "fim": "/demonstracoes/04_quarta_quadriceps_e_gluteos/37_agachamento_livre/fim.webp",
+  "fimTam": [
+   593,
+   349
+  ]
+ },
+ {
+  "id": 38,
+  "exercicio": "Leg press 45°",
+  "grupo": "04_quarta_quadriceps_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/04_quarta_quadriceps_e_gluteos/38_leg_press_45/inicio.webp",
+  "inicioTam": [
+   593,
+   298
+  ],
+  "fim": "/demonstracoes/04_quarta_quadriceps_e_gluteos/38_leg_press_45/fim.webp",
+  "fimTam": [
+   593,
+   298
+  ]
+ },
+ {
+  "id": 39,
+  "exercicio": "Búlgaro com ênfase em quadríceps",
+  "grupo": "04_quarta_quadriceps_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/04_quarta_quadriceps_e_gluteos/39_bulgaro_com_enfase_em_quadriceps/inicio.webp",
+  "inicioTam": [
+   593,
+   342
+  ],
+  "fim": "/demonstracoes/04_quarta_quadriceps_e_gluteos/39_bulgaro_com_enfase_em_quadriceps/fim.webp",
+  "fimTam": [
+   593,
+   342
+  ]
+ },
+ {
+  "id": 40,
+  "exercicio": "Cadeira extensora",
+  "grupo": "04_quarta_quadriceps_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/04_quarta_quadriceps_e_gluteos/40_cadeira_extensora/inicio.webp",
+  "inicioTam": [
+   593,
+   298
+  ],
+  "fim": "/demonstracoes/04_quarta_quadriceps_e_gluteos/40_cadeira_extensora/fim.webp",
+  "fimTam": [
+   593,
+   298
+  ]
+ },
+ {
+  "id": 41,
+  "exercicio": "Cadeira adutora",
+  "grupo": "04_quarta_quadriceps_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/04_quarta_quadriceps_e_gluteos/41_cadeira_adutora/inicio.webp",
+  "inicioTam": [
+   537,
+   356
+  ],
+  "fim": "/demonstracoes/04_quarta_quadriceps_e_gluteos/41_cadeira_adutora/fim.webp",
+  "fimTam": [
+   536,
+   356
+  ]
+ },
+ {
+  "id": 42,
+  "exercicio": "Panturrilha em pé",
+  "grupo": "04_quarta_quadriceps_e_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/04_quarta_quadriceps_e_gluteos/42_panturrilha_em_pe/inicio.webp",
+  "inicioTam": [
+   537,
+   356
+  ],
+  "fim": "/demonstracoes/04_quarta_quadriceps_e_gluteos/42_panturrilha_em_pe/fim.webp",
+  "fimTam": [
+   536,
+   356
+  ]
+ },
+ {
+  "id": 43,
+  "exercicio": "Puxada alta aberta",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/43_puxada_alta_aberta/inicio.webp",
+  "inicioTam": [
+   537,
+   403
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/43_puxada_alta_aberta/fim.webp",
+  "fimTam": [
+   536,
+   403
+  ]
+ },
+ {
+  "id": 44,
+  "exercicio": "Remada baixa",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/44_remada_baixa/inicio.webp",
+  "inicioTam": [
+   537,
+   308
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/44_remada_baixa/fim.webp",
+  "fimTam": [
+   536,
+   308
+  ]
+ },
+ {
+  "id": 45,
+  "exercicio": "Remada unilateral com halter",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/45_remada_unilateral_com_halter/inicio.webp",
+  "inicioTam": [
+   528,
+   362
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/45_remada_unilateral_com_halter/fim.webp",
+  "fimTam": [
+   529,
+   362
+  ]
+ },
+ {
+  "id": 46,
+  "exercicio": "Pulldown",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "Mantenha o ângulo do tronco relativamente estável.",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/46_pulldown/inicio.webp",
+  "inicioTam": [
+   528,
+   356
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/46_pulldown/fim.webp",
+  "fimTam": [
+   529,
+   356
+  ]
+ },
+ {
+  "id": 47,
+  "exercicio": "Crucifixo invertido",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/47_crucifixo_invertido/inicio.webp",
+  "inicioTam": [
+   528,
+   350
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/47_crucifixo_invertido/fim.webp",
+  "fimTam": [
+   529,
+   350
+  ]
+ },
+ {
+  "id": 48,
+  "exercicio": "Face pull",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/48_face_pull/inicio.webp",
+  "inicioTam": [
+   528,
+   340
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/48_face_pull/fim.webp",
+  "fimTam": [
+   529,
+   340
+  ]
+ },
+ {
+  "id": 49,
+  "exercicio": "Rosca direta",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/49_rosca_direta/inicio.webp",
+  "inicioTam": [
+   590,
+   343
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/49_rosca_direta/fim.webp",
+  "fimTam": [
+   588,
+   343
+  ]
+ },
+ {
+  "id": 50,
+  "exercicio": "Rosca martelo",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/50_rosca_martelo/inicio.webp",
+  "inicioTam": [
+   590,
+   359
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/50_rosca_martelo/fim.webp",
+  "fimTam": [
+   588,
+   359
+  ]
+ },
+ {
+  "id": 51,
+  "exercicio": "Abdominal reverso",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/51_abdominal_reverso/inicio.webp",
+  "inicioTam": [
+   590,
+   257
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/51_abdominal_reverso/fim.webp",
+  "fimTam": [
+   588,
+   257
+  ]
+ },
+ {
+  "id": 52,
+  "exercicio": "Abdominal na máquina",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/52_abdominal_na_maquina/inicio.webp",
+  "inicioTam": [
+   590,
+   322
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/52_abdominal_na_maquina/fim.webp",
+  "fimTam": [
+   588,
+   322
+  ]
+ },
+ {
+  "id": 53,
+  "exercicio": "Pallof press",
+  "grupo": "05_quinta_costas_biceps_e_abdomen",
+  "observacao": "A polia fica lateralmente; estenda as mãos à frente sem girar o tronco.",
+  "inicio": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/53_pallof_press/inicio.webp",
+  "inicioTam": [
+   604,
+   680
+  ],
+  "fim": "/demonstracoes/05_quinta_costas_biceps_e_abdomen/53_pallof_press/fim.webp",
+  "fimTam": [
+   601,
+   680
+  ]
+ },
+ {
+  "id": 54,
+  "exercicio": "Búlgaro com ênfase em glúteos",
+  "grupo": "06_sexta_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/06_sexta_gluteos/54_bulgaro_com_enfase_em_gluteos/inicio.webp",
+  "inicioTam": [
+   505,
+   378
+  ],
+  "fim": "/demonstracoes/06_sexta_gluteos/54_bulgaro_com_enfase_em_gluteos/fim.webp",
+  "fimTam": [
+   505,
+   378
+  ]
+ },
+ {
+  "id": 55,
+  "exercicio": "Step-up",
+  "grupo": "06_sexta_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/06_sexta_gluteos/55_step_up/inicio.webp",
+  "inicioTam": [
+   505,
+   378
+  ],
+  "fim": "/demonstracoes/06_sexta_gluteos/55_step_up/fim.webp",
+  "fimTam": [
+   505,
+   378
+  ]
+ },
+ {
+  "id": 56,
+  "exercicio": "Extensão de quadril na polia",
+  "grupo": "06_sexta_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/06_sexta_gluteos/56_extensao_de_quadril_na_polia/inicio.webp",
+  "inicioTam": [
+   505,
+   377
+  ],
+  "fim": "/demonstracoes/06_sexta_gluteos/56_extensao_de_quadril_na_polia/fim.webp",
+  "fimTam": [
+   505,
+   377
+  ]
+ },
+ {
+  "id": 57,
+  "exercicio": "Abdução de quadril na polia",
+  "grupo": "06_sexta_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/06_sexta_gluteos/57_abducao_de_quadril_na_polia/inicio.webp",
+  "inicioTam": [
+   623,
+   616
+  ],
+  "fim": "/demonstracoes/06_sexta_gluteos/57_abducao_de_quadril_na_polia/fim.webp",
+  "fimTam": [
+   624,
+   616
+  ]
+ },
+ {
+  "id": 58,
+  "exercicio": "Cadeira abdutora",
+  "grupo": "06_sexta_gluteos",
+  "observacao": "",
+  "inicio": "/demonstracoes/06_sexta_gluteos/58_cadeira_abdutora/inicio.webp",
+  "inicioTam": [
+   623,
+   617
+  ],
+  "fim": "/demonstracoes/06_sexta_gluteos/58_cadeira_abdutora/fim.webp",
+  "fimTam": [
+   624,
+   617
+  ]
+ }
+]

@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { urlGif } from "@/lib/catalogo";
 import { useMidia } from "@/lib/midia";
+import { demoPeloId } from "@/lib/demonstracoes";
 import { IconeCheck, IconeNuvem, IconeTexto } from "./Icones";
 
-export type ItemMidia = { busca: string; gif?: string; midia?: string; fotos?: string; instrucoes: string };
+export type ItemMidia = { busca: string; gif?: string; midia?: string; fotos?: string; demo?: number; instrucoes: string };
 
 type Props = {
   item: ItemMidia;
@@ -31,7 +32,8 @@ function useOnline() {
 
 // Mostra a mídia do exercício, nesta ordem:
 // 1) imagem/GIF da galeria (fica no celular, funciona offline)
-// 2) GIF do ExerciseDB (precisa de internet)
+// 2) ilustrações da Alana (início e fim), dentro do app, offline — sem API
+// 3) GIF do ExerciseDB (precisa de internet), só pra quem não tem ilustração
 // 3) 2 fotos do Free Exercise DB alternando (dentro do app, offline)
 // 4) instruções em texto
 export default function Gif({ item, tamanho = "mini", versao = 0, onClick }: Props) {
@@ -40,16 +42,23 @@ export default function Gif({ item, tamanho = "mini", versao = 0, onClick }: Pro
   const [erro, setErro] = useState(false);
   useEffect(() => setErro(false), [item.gif]);
 
+  const demo = demoPeloId(item.demo);
   const usarPropria = !!item.midia && !!propria;
-  const usarApi = !usarPropria && !!item.gif && online && !erro;
-  const usarFotos = !usarPropria && !usarApi && !!item.fotos;
+  const usarDemo = !usarPropria && !!demo;
+  const usarApi = !usarPropria && !usarDemo && !!item.gif && online && !erro;
+  const usarFotos = !usarPropria && !usarDemo && !usarApi && !!item.fotos;
   const src = usarPropria ? propria! : usarApi ? urlGif(item.gif!) : null;
 
-  const selo = usarPropria || usarFotos ? "offline" : usarApi ? "online" : null;
+  const selo = usarPropria || usarFotos || usarDemo ? "offline" : usarApi ? "online" : null;
 
   return (
-    <button type="button" className={`gif ${tamanho} ${src || usarFotos ? "" : "texto"}`} onClick={onClick} aria-label="Ver como faz">
-      {src ? (
+    <button type="button" className={`gif ${tamanho} ${src || usarFotos || usarDemo ? "" : "texto"}`} onClick={onClick} aria-label="Ver como faz">
+      {usarDemo ? (
+        <span className="fotos-alternando demo">
+          <img src={demo!.inicio} alt="" loading="lazy" />
+          <img src={demo!.fim} alt="" loading="lazy" />
+        </span>
+      ) : src ? (
         <img src={src} alt="" loading="lazy" onError={() => !usarPropria && setErro(true)} />
       ) : usarFotos ? (
         <span className="fotos-alternando">

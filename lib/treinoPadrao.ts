@@ -1,5 +1,6 @@
 import { DiaTreino, Exercicio, Grupo, Mobilidade } from "./tipos";
 import { FOTOS } from "./fotos";
+import { demoPeloNome } from "./demonstracoes";
 
 // Ficha da Alana (avaliação de 04/12/2026). Tudo editável na aba "Meus treinos".
 // "busca" é o nome em inglês usado pra achar o GIF no ExerciseDB.
@@ -22,6 +23,7 @@ const ex = (
   obs: "",
   regulagem: "",
   busca,
+  demo: demoPeloNome(nome)?.id,
   fotos: FOTOS[nome],
   instrucoes: INSTRUCOES[nome] ?? "",
 });
@@ -31,6 +33,7 @@ const mob = (nome: string, reps: string, busca: string): Mobilidade => ({
   nome,
   reps,
   busca,
+  demo: demoPeloNome(nome)?.id,
   fotos: FOTOS[nome],
   instrucoes: INSTRUCOES[nome] ?? "",
 });
@@ -39,7 +42,7 @@ const mob = (nome: string, reps: string, busca: string): Mobilidade => ({
 export const INSTRUCOES: Record<string, string> = {
   // mobilidade
   "Mobilidade de quadril 90/90": "Sentada no chão, uma perna dobrada na frente e a outra dobrada pro lado, as duas em 90°. Gire os joelhos pro outro lado sem usar as mãos e volte.",
-  "Mobilidade dinâmica de posterior": "Em pé, apoie o calcanhar à frente com a ponta do pé pra cima. Leve o quadril pra trás com a coluna reta até sentir alongar atrás da coxa e volte.",
+  "Mobilidade dinâmica de posterior": "Em pé, com as mãos na cintura. Coloque um calcanhar à frente, com a ponta do pé elevada e o joelho esticado sem travar. Incline o tronco suavemente pra frente a partir do quadril, com a coluna reta, até sentir alongar atrás da coxa. Volte devagar e repita.",
   "Good morning sem peso": "Mãos atrás da cabeça, joelhos levemente dobrados. Leve o quadril pra trás inclinando o tronco com a coluna reta e volte apertando o glúteo.",
   "Mobilidade de adutores": "Pés bem afastados, desça o quadril pra um lado dobrando um joelho enquanto a outra perna fica esticada. Alterne os lados devagar.",
   "Ponte de glúteos": "Deitada de barriga pra cima, joelhos dobrados e pés no chão. Suba o quadril apertando o glúteo, segure 1 segundo e desça devagar.",
@@ -72,7 +75,7 @@ export const INSTRUCOES: Record<string, string> = {
   "Supino reto na máquina": "Ajuste o banco pra pegada ficar na linha do meio do peito. Empurre à frente sem travar os cotovelos e volte controlando.",
   "Elevação lateral na polia": "De lado pra polia baixa, segure o cabo com a mão de fora. Suba o braço pro lado até a altura do ombro e desça devagar.",
   "Tríceps corda": "Cotovelos colados no corpo, puxe a corda pra baixo esticando os braços e abrindo as pontas no final. Volte sem mexer os cotovelos.",
-  "Tríceps francês": "Halter seguro com as duas mãos atrás da cabeça. Estique os braços pra cima mantendo os cotovelos apontados pra frente e volte.",
+  "Tríceps francês": "Na polia, de costas pro aparelho, com um pé à frente. Segure a corda atrás da cabeça. Estique os braços pra cima e pra frente, mantendo os cotovelos apontados pra frente e parados, e volte devagar.",
   "Abdominal na polia": "Ajoelhada de frente pra polia alta, corda perto da cabeça. Enrole o tronco levando os cotovelos em direção às coxas e volte.",
   "Elevação de pernas": "Deitada com a lombar colada no chão, pernas esticadas. Suba as pernas até 90° e desça devagar sem encostar no chão.",
   "Prancha": "Apoiada nos antebraços e na ponta dos pés, corpo em linha reta. Contraia abdômen e glúteo e segure o tempo indicado.",

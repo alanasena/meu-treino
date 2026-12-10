@@ -22,6 +22,7 @@ export type Exercicio = {
   regulagem: string; // altura do banco, encosto...
   busca: string; // nome em inglês pra achar o GIF
   gif?: string; // id exato do exercício no ExerciseDB (só o id, a mídia não é guardada)
+  demo?: number; // id da ilustração (posição inicial/final) que vem dentro do app
   semGif?: boolean; // já procurou e não achou: não procura de novo
   midia?: string; // chave da imagem/GIF da galeria guardada no celular
   fotos?: string; // id das 2 fotos do Free Exercise DB (dentro do app, funcionam offline)
@@ -34,6 +35,7 @@ export type Mobilidade = {
   reps: string;
   busca: string;
   gif?: string;
+  demo?: number; // id da ilustração (posição inicial/final) que vem dentro do app
   semGif?: boolean;
   midia?: string;
   fotos?: string;

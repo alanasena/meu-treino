@@ -5,6 +5,8 @@ import { useCatalogo, buscar, urlGif } from "@/lib/catalogo";
 import { salvarMidia, apagarMidia, prepararArquivo, pedirArmazenamentoPersistente } from "@/lib/midia";
 import { novoId } from "@/lib/armazenamento";
 import Gif, { ItemMidia } from "./Gif";
+import Demonstracao from "./Demonstracao";
+import { demoPeloId } from "@/lib/demonstracoes";
 import { IconeImagem, IconeLixo } from "./Icones";
 
 export type MudancaMidia = Partial<Pick<ItemMidia, "gif" | "midia" | "instrucoes">> & { semGif?: boolean };
@@ -51,9 +53,12 @@ export default function FolhaGif({ nome, item, fechar, mudar }: Props) {
   };
 
   const online = typeof navigator === "undefined" || navigator.onLine;
-  const temImagem = !!item.midia || (!!item.gif && online) || !!item.fotos;
+  const demo = demoPeloId(item.demo);
+  const temImagem = !!item.midia || !!demo || (!!item.gif && online) || !!item.fotos;
   const status = item.midia
     ? "Imagem da sua galeria · offline"
+    : demo
+      ? "Ilustração do movimento · funciona sem internet"
     : item.gif && online
       ? "GIF animado · precisa de internet"
       : item.fotos
@@ -71,7 +76,8 @@ export default function FolhaGif({ nome, item, fechar, mudar }: Props) {
 
         {modo === "ver" && (
           <>
-            <Gif item={item} tamanho="grande" versao={versao} />
+            {(!demo || item.midia) && <Gif item={item} tamanho="grande" versao={versao} />}
+            {demo && <Demonstracao demo={demo} />}
             <span className="status-midia">{status}</span>
             {temImagem && item.instrucoes && (
               <button className="instrucoes-texto" onClick={() => setVerComoFaz(!verComoFaz)}>
@@ -80,9 +86,11 @@ export default function FolhaGif({ nome, item, fechar, mudar }: Props) {
               </button>
             )}
             <div className="grade-acoes">
-              <button className="botao secundario" onClick={() => setModo("trocar")}>
-                {item.gif ? "GIF errado? Trocar" : "Procurar GIF"}
-              </button>
+              {!demo && (
+                <button className="botao secundario" onClick={() => setModo("trocar")}>
+                  {item.gif ? "GIF errado? Trocar" : "Procurar GIF"}
+                </button>
+              )}
               <label className="botao secundario">
                 <IconeImagem /> {salvando ? "Salvando…" : item.midia ? "Trocar da galeria" : "Usar da galeria"}
                 <input type="file" accept="image/*" hidden onChange={(e) => daGaleria(e.target.files?.[0])} />
