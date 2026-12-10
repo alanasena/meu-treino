@@ -67,11 +67,18 @@ export type Registro = {
   avaliacao?: Avaliacao;
 };
 
+export type Premio = { nome: string; foto?: string; meta: number }; // foto: chave da imagem guardada no celular
+
+export type Desafio = { id: string; dias: number; inicio: string; meta: number };
+
 export type Dados = {
   treinos: DiaTreino[];
   historico: Registro[];
   ativo?: Registro; // treino em andamento
   diasTreinados: string[]; // datas (inclui dias marcados à mão no calendário)
-  metaMes: number; // ex: 18 treinos
-  premioMes: string; // ex: "roupa de academia nova"
+  metaMes: number; // (antigo) meta padrão
+  premioMes: string; // (antigo) prêmio padrão
+  premios: Record<string, Premio>; // por mês: "2026-12"
+  desafios: Desafio[]; // o último é o atual
+  medalhasVistas: string[];
 };

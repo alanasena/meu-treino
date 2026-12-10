@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { carregar, salvar, hojeISO, treinoDoDia, ultimaVez, novoId } from "@/lib/armazenamento";
+import { carregar, salvar, hojeISO, treinoDoDia, ultimaVez, novoId, mesDe } from "@/lib/armazenamento";
 import { Dados, Registro } from "@/lib/tipos";
 import { carregarCatalogo, melhorGif, limparCatalogoAntigo } from "@/lib/catalogo";
 import { INSTRUCOES } from "@/lib/treinoPadrao";
@@ -10,10 +10,12 @@ import Inicio from "@/components/Inicio";
 import Treinando, { Resumo } from "@/components/Treinando";
 import Calendario from "@/components/Calendario";
 import MeusTreinos from "@/components/MeusTreinos";
+import Conquistas from "@/components/Conquistas";
+import { calcularMedalhas } from "@/lib/conquistas";
 import RegistrarOffline from "@/components/RegistrarOffline";
-import { IconeHalter, IconeCalendario, IconeLista } from "@/components/Icones";
+import { IconeHalter, IconeCalendario, IconeLista, IconeTrofeu } from "@/components/Icones";
 
-type Aba = "inicio" | "treino" | "constancia" | "meus";
+type Aba = "inicio" | "treino" | "constancia" | "conquistas" | "meus";
 
 export default function Home() {
   const [dados, setDados] = useState<Dados | null>(null);
@@ -28,6 +30,10 @@ export default function Home() {
         x.instrucoes ??= INSTRUCOES[x.nome] ?? "";
         x.fotos ??= FOTOS[x.nome];
       }
+    }
+    // prêmio antigo (só texto) vira o prêmio do mês atual
+    if (!Object.keys(d.premios).length && d.premioMes) {
+      d.premios[mesDe(hojeISO())] = { nome: d.premioMes, meta: d.metaMes || 18 };
     }
     setDados(d);
     salvar(d);
@@ -74,12 +80,23 @@ export default function Home() {
 
   if (!dados) return null;
 
-  if (resumo)
+  if (resumo) {
+    const novas = calcularMedalhas(dados).filter((m) => m.ganha && !dados.medalhasVistas.includes(m.id));
     return (
       <main className="app">
-        <Resumo registro={resumo} dados={dados} sair={() => { setResumo(null); setAba("inicio"); }} />
+        <Resumo
+          registro={resumo}
+          dados={dados}
+          novas={novas}
+          sair={() => {
+            atualizar((d) => ({ ...d, medalhasVistas: [...d.medalhasVistas, ...novas.map((m) => m.id)] }));
+            setResumo(null);
+            setAba("inicio");
+          }}
+        />
       </main>
     );
+  }
 
   const comecar = (diaId: string) => {
     atualizar((d) => {
@@ -110,12 +127,13 @@ export default function Home() {
 
   return (
     <main className="app">
-      {aba === "inicio" && <Inicio dados={dados} comecar={comecar} continuar={() => setAba("treino")} />}
+      {aba === "inicio" && <Inicio dados={dados} atualizar={atualizar} comecar={comecar} continuar={() => setAba("treino")} />}
       {aba === "treino" && dados.ativo && (
         <Treinando dados={dados} atualizar={atualizar} sair={() => setAba("inicio")} terminou={setResumo} />
       )}
-      {aba === "treino" && !dados.ativo && <Inicio dados={dados} comecar={comecar} continuar={() => setAba("treino")} />}
+      {aba === "treino" && !dados.ativo && <Inicio dados={dados} atualizar={atualizar} comecar={comecar} continuar={() => setAba("treino")} />}
       {aba === "constancia" && <Calendario dados={dados} atualizar={atualizar} />}
+      {aba === "conquistas" && <Conquistas dados={dados} atualizar={atualizar} />}
       {aba === "meus" && <MeusTreinos dados={dados} atualizar={atualizar} />}
       <RegistrarOffline />
 
@@ -129,9 +147,13 @@ export default function Home() {
             <IconeCalendario size={22} />
             <span>Constância</span>
           </button>
+          <button className={aba === "conquistas" ? "on" : ""} onClick={() => setAba("conquistas")}>
+            <IconeTrofeu size={22} />
+            <span>Conquistas</span>
+          </button>
           <button className={aba === "meus" ? "on" : ""} onClick={() => setAba("meus")}>
             <IconeLista size={22} />
-            <span>Meus treinos</span>
+            <span>Treinos</span>
           </button>
         </nav>
       )}

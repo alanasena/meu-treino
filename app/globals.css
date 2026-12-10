@@ -351,3 +351,110 @@ a { color: inherit; }
 .instrucoes-texto { width: 100%; text-align: left; }
 .instrucoes-texto p { margin-top: 2px; }
 .selo-midia { z-index: 2; }
+
+/* ===== Etapa 2 ===== */
+
+/* prêmio do mês */
+.card.premio { padding: 0; overflow: hidden; gap: 0; text-align: left; background: var(--preto); color: #fff; }
+.premio-foto { position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--grafite); display: block; }
+.premio-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.premio-sem-foto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--cinza); }
+.premio-sem-foto small { font-size: 13px; font-weight: 700; }
+.premio-etiqueta { position: absolute; left: 14px; top: 14px; background: rgba(17,17,17,.82); }
+.premio-foto.editar { border-radius: 20px; overflow: hidden; cursor: pointer; background: var(--fundo); }
+.premio-foto.editar .premio-sem-foto { color: var(--suave); }
+.premio-corpo { display: flex; align-items: center; gap: 16px; padding: 16px 18px 18px; }
+.premio-anel { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+.premio-anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.premio-anel circle { fill: none; stroke-width: 11; }
+.premio-trilho { stroke: var(--grafite); }
+.premio-progresso { stroke: var(--limao); stroke-linecap: round; transition: stroke-dashoffset .5s; }
+.premio-anel span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.premio-anel strong { font-size: 40px; font-weight: 800; color: var(--limao); letter-spacing: -0.03em; }
+.premio-anel small { font-size: 13px; color: var(--cinza); font-weight: 700; margin-top: 4px; }
+.premio-texto { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.premio-nome { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+.premio-falta { font-size: 15px; font-weight: 800; color: var(--limao); }
+.card.premio.batida { box-shadow: 0 0 0 3px var(--limao); }
+.card.premio.vazio { padding: 22px; gap: 10px; align-items: flex-start; }
+.premio-vazio-icone { width: 54px; height: 54px; border-radius: 50%; background: var(--limao); color: var(--preto); display: grid; place-items: center; }
+.card.premio.vazio strong { font-size: 21px; font-weight: 800; }
+.card.premio.vazio .sub { color: var(--cinza); }
+.card.premio.vazio .botao { margin-top: 6px; }
+
+/* mapa do corpo */
+.mapa-corpos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mapa-corpos figure { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mapa-corpos figure > div { width: 100%; max-width: 170px; }
+.mapa-corpos svg { width: 100%; height: auto; }
+.mapa-corpos figcaption { font-size: 12px; font-weight: 800; color: var(--suave); }
+.mapa-legenda { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.mapa-legenda span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--suave); }
+.mapa-legenda i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.mapa-chips { gap: 6px; }
+.chip-grupo { font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 99px; background: #f1ffc9; }
+.chip-grupo.n2 { background: #e2ff7a; }
+.chip-grupo.n3 { background: var(--limao); }
+
+/* conquistas */
+.secao-linha { margin-top: 10px; }
+.secao-linha .secao { margin: 0; }
+.desafio { gap: 8px; }
+.desafio .link.apagado { color: var(--cinza); align-self: flex-start; font-size: 13px; }
+.dica-pequena.claro { color: var(--cinza); }
+.desafio-escolher strong { font-size: 18px; font-weight: 800; }
+.opcoes-desafio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.opcoes-desafio button {
+  background: var(--preto); color: #fff; border-radius: 18px; padding: 14px 4px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.opcoes-desafio strong { font-size: 28px; color: var(--limao); line-height: 1; }
+.opcoes-desafio span { font-size: 13px; font-weight: 800; }
+.opcoes-desafio small { font-size: 11px; color: var(--cinza); font-weight: 700; margin-top: 4px; }
+.aviso-bom { background: var(--limao); border-radius: 14px; padding: 10px 12px; font-weight: 800; font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.aviso-neutro { background: var(--fundo); border-radius: 14px; padding: 10px 12px; font-weight: 700; font-size: 14px; color: var(--suave); }
+
+.grade-medalhas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.medalha {
+  background: var(--card); border-radius: 18px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center;
+  gap: 4px; text-align: center;
+}
+.medalha-icone { width: 46px; height: 46px; border-radius: 50%; background: var(--fundo); color: #c4c4ba; display: grid; place-items: center; margin-bottom: 4px; }
+.medalha strong { font-size: 13px; font-weight: 800; line-height: 1.15; color: var(--suave); }
+.medalha span { font-size: 11px; color: var(--suave); font-weight: 600; line-height: 1.25; }
+.medalha small { font-size: 11px; font-weight: 800; color: var(--suave); background: var(--fundo); padding: 2px 8px; border-radius: 99px; margin-top: 2px; }
+.medalha.ganha { background: var(--preto); }
+.medalha.ganha .medalha-icone { background: var(--limao); color: var(--preto); }
+.medalha.ganha strong { color: #fff; }
+.medalha.ganha span { color: var(--cinza); }
+
+.linha-tempo { gap: 14px; }
+.marco { display: flex; gap: 12px; align-items: flex-start; }
+.marco-bola { width: 34px; height: 34px; border-radius: 50%; background: var(--fundo); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+.marco.chegou .marco-bola { background: var(--limao); }
+.marco > div { display: flex; flex-direction: column; gap: 2px; }
+.marco strong { font-weight: 800; }
+.marco strong small { color: var(--suave); font-weight: 700; font-size: 13px; }
+.marco span { font-size: 14px; color: var(--suave); font-weight: 600; line-height: 1.35; }
+.marco-falta { font-size: 12px; font-weight: 800; color: var(--preto); }
+
+/* resumo: prêmio e medalhas novas */
+.resumo-premio { display: flex; gap: 12px; align-items: center; }
+.resumo-premio img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+.resumo-premio div { display: flex; flex-direction: column; gap: 2px; }
+.resumo-premio strong { color: #fff; }
+.resumo-medalhas { width: 100%; background: var(--grafite); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.resumo-medalha { display: flex; gap: 10px; align-items: center; }
+.resumo-medalha .medalha-icone { width: 38px; height: 38px; background: var(--limao); color: var(--preto); margin: 0; flex-shrink: 0; }
+.resumo-medalha div { display: flex; flex-direction: column; }
+.resumo-medalha strong { color: #fff; font-weight: 800; }
+.resumo-medalha span { font-size: 13px; color: var(--cinza); font-weight: 600; }
+.resumo-centro { overflow-y: auto; justify-content: flex-start; padding-top: 20px; }
+
+/* barra de baixo com 4 abas */
+@media (max-width: 380px) {
+  .abas button { padding: 0 12px; }
+  .opcoes-desafio strong { font-size: 24px; }
+  .premio-anel { width: 92px; height: 92px; }
+  .premio-anel strong { font-size: 34px; }
+}

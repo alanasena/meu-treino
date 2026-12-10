@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Dados } from "@/lib/tipos";
-import { hojeISO } from "@/lib/armazenamento";
+import { hojeISO, premioDoMes } from "@/lib/armazenamento";
 import { IconeVoltar, IconeSeta, IconeTrofeu } from "./Icones";
 
 const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
@@ -24,14 +24,14 @@ function sequencia(dias: Set<string>) {
 export default function Calendario({ dados, atualizar }: { dados: Dados; atualizar: (fn: (d: Dados) => Dados) => void }) {
   const hoje = new Date();
   const [ref, setRef] = useState({ ano: hoje.getFullYear(), mes: hoje.getMonth() });
-  const [editandoMeta, setEditandoMeta] = useState(false);
   const dias = new Set(dados.diasTreinados);
   const prefixo = `${ref.ano}-${String(ref.mes + 1).padStart(2, "0")}`;
   const noMes = dados.diasTreinados.filter((d) => d.startsWith(prefixo)).length;
   const primeiro = new Date(ref.ano, ref.mes, 1).getDay();
   const totalDias = new Date(ref.ano, ref.mes + 1, 0).getDate();
   const hojeStr = hojeISO();
-  const faltam = Math.max(0, dados.metaMes - noMes);
+  const premio = premioDoMes(dados, prefixo);
+  const faltam = Math.max(0, premio.meta - noMes);
 
   const mudar = (delta: number) => {
     const d = new Date(ref.ano, ref.mes + delta, 1);
@@ -56,23 +56,14 @@ export default function Calendario({ dados, atualizar }: { dados: Dados; atualiz
       </header>
 
       <div className="card preto meta">
-        <div className="card-linha">
-          <span className="etiqueta limao"><IconeTrofeu size={14} /> Meta de {MESES[ref.mes].toLowerCase()}</span>
-          <button className="link claro" onClick={() => setEditandoMeta(!editandoMeta)}>{editandoMeta ? "Pronto" : "Editar"}</button>
-        </div>
+        <span className="etiqueta limao"><IconeTrofeu size={14} /> Meta de {MESES[ref.mes].toLowerCase()}</span>
         <span className="meta-numero">
-          {noMes}<small>/{dados.metaMes} treinos</small>
+          {noMes}<small>/{premio.meta} treinos</small>
         </span>
-        <div className="barra-meta"><div style={{ width: `${Math.min(100, (noMes / dados.metaMes) * 100)}%` }} /></div>
+        <div className="barra-meta"><div style={{ width: `${Math.min(100, (noMes / premio.meta) * 100)}%` }} /></div>
         <span className="meta-texto">
-          {faltam === 0 ? `Meta batida! Prêmio liberado: ${dados.premioMes}` : `Faltam ${faltam} pra ganhar: ${dados.premioMes}`}
+          {faltam === 0 ? `Meta batida!${premio.nome ? ` Prêmio: ${premio.nome}` : ""}` : `Faltam ${faltam}${premio.nome ? ` pra ganhar: ${premio.nome}` : " treinos"}`}
         </span>
-        {editandoMeta && (
-          <div className="meta-editar">
-            <label>Treinos no mês<input inputMode="numeric" value={dados.metaMes} onChange={(e) => atualizar((d) => ({ ...d, metaMes: Number(e.target.value) || 1 }))} /></label>
-            <label>Prêmio<input value={dados.premioMes} onChange={(e) => atualizar((d) => ({ ...d, premioMes: e.target.value }))} /></label>
-          </div>
-        )}
       </div>
 
       <div className="numeros">

@@ -1,0 +1,72 @@
+"use client";
+
+import Model, { IExerciseData, Muscle } from "react-body-highlighter";
+import { Dados, Grupo } from "@/lib/tipos";
+import { seriesDaSemana, NOME_GRUPO } from "@/lib/conquistas";
+
+// Cada grupo do app vira os músculos do desenho
+const MUSCULOS: Record<Grupo, Muscle[]> = {
+  gluteo: ["gluteal", "abductors"],
+  posterior: ["hamstring"],
+  quadriceps: ["quadriceps"],
+  adutores: ["adductor"],
+  panturrilha: ["calves", "left-soleus", "right-soleus"],
+  costas: ["upper-back", "trapezius", "lower-back"],
+  peito: ["chest"],
+  ombro: ["front-deltoids", "back-deltoids"],
+  biceps: ["biceps", "forearm"],
+  triceps: ["triceps"],
+  abdomen: ["abs", "obliques"],
+};
+
+// níveis de cor: pouco, médio, bem treinado
+const CORES = ["#e4ff8a", "#c6f22c", "#7fa30a"];
+const nivel = (series: number) => (series >= 10 ? 3 : series >= 5 ? 2 : series > 0 ? 1 : 0);
+
+export default function MapaCorpo({ dados }: { dados: Dados }) {
+  const series = seriesDaSemana(dados);
+  const data: IExerciseData[] = (Object.keys(MUSCULOS) as Grupo[])
+    .filter((g) => nivel(series[g] ?? 0) > 0)
+    .map((g) => ({ name: NOME_GRUPO[g], muscles: MUSCULOS[g], frequency: nivel(series[g] ?? 0) }));
+
+  const treinados = (Object.keys(MUSCULOS) as Grupo[]).filter((g) => (series[g] ?? 0) > 0);
+  const faltando = (Object.keys(MUSCULOS) as Grupo[]).filter((g) => !series[g]);
+
+  return (
+    <div className="card mapa">
+      <div className="card-linha">
+        <strong>Músculos da semana</strong>
+        <span className="sub">{treinados.length}/11 grupos</span>
+      </div>
+      <div className="mapa-corpos">
+        <figure>
+          <Model data={data} type="anterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+          <figcaption>Frente</figcaption>
+        </figure>
+        <figure>
+          <Model data={data} type="posterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+          <figcaption>Costas</figcaption>
+        </figure>
+      </div>
+      <div className="mapa-legenda">
+        {CORES.map((c, i) => (
+          <span key={c}><i style={{ background: c }} />{["Pouco", "Bom", "Bem treinado"][i]}</span>
+        ))}
+      </div>
+      {treinados.length > 0 ? (
+        <div className="chips mapa-chips">
+          {treinados.map((g) => (
+            <span key={g} className={`chip-grupo n${nivel(series[g]!)}`}>
+              {NOME_GRUPO[g]} · {Math.round(series[g]!)} séries
+            </span>
+          ))}
+        </div>
+      ) : (
+        <p className="sub">Ainda nada essa semana. Cada série que você fizer vai pintando o corpo.</p>
+      )}
+      {treinados.length > 0 && faltando.length > 0 && (
+        <p className="dica-pequena">Falta treinar: {faltando.map((g) => NOME_GRUPO[g]).join(", ")}</p>
+      )}
+    </div>
+  );
+}

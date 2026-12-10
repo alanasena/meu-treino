@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { Avaliacao, Dados, Exercicio, Registro } from "@/lib/tipos";
-import { hojeISO, ultimaVez, treinoDoDia } from "@/lib/armazenamento";
+import { hojeISO, ultimaVez, treinoDoDia, premioDoMes } from "@/lib/armazenamento";
+import { Medalha } from "@/lib/conquistas";
+import { useMidia } from "@/lib/midia";
 import { ORIENTACOES } from "@/lib/treinoPadrao";
 import { useContagem, formatar, liberarSom, apitar, manterTelaAcesa } from "@/lib/timer";
-import { IconeCheck, IconeVoltar, IconeCorrida, IconeRelogio, IconeMais, IconeMenos } from "./Icones";
+import { IconeCheck, IconeVoltar, IconeCorrida, IconeRelogio, IconeMais, IconeMenos, IconeTrofeu } from "./Icones";
 import Gif from "./Gif";
 import FolhaGif, { MudancaMidia } from "./FolhaGif";
 import Cardio from "./Cardio";
@@ -407,12 +409,14 @@ function FolhaAvaliacao({ fechar, salvar }: { fechar: () => void; salvar: (a?: A
   );
 }
 
-export function Resumo({ registro, dados, sair }: { registro: Registro; dados: Dados; sair: () => void }) {
+export function Resumo({ registro, dados, novas, sair }: { registro: Registro; dados: Dados; novas: Medalha[]; sair: () => void }) {
   const series = Object.values(registro.series).flat().filter((s) => s.feita);
   const volume = series.reduce((t, s) => t + (parseFloat(s.kg.replace(",", ".")) || 0) * (parseInt(s.reps) || 0), 0);
   const mes = registro.data.slice(0, 7);
+  const premio = premioDoMes(dados, mes);
   const noMes = dados.diasTreinados.filter((d) => d.startsWith(mes)).length;
-  const faltam = Math.max(0, dados.metaMes - noMes);
+  const faltam = Math.max(0, premio.meta - noMes);
+  const foto = useMidia(premio.foto);
   return (
     <section className="tela-cheia escura resumo">
       <div className="resumo-centro">
@@ -425,10 +429,30 @@ export function Resumo({ registro, dados, sair }: { registro: Registro; dados: D
           <div><strong>{Math.round(volume).toLocaleString("pt-BR")}</strong><span>kg levantados</span></div>
         </div>
         <div className="resumo-meta">
-          <strong>{noMes}/{dados.metaMes} treinos em {new Date().toLocaleDateString("pt-BR", { month: "long" })}</strong>
-          <div className="barra-meta"><div style={{ width: `${Math.min(100, (noMes / dados.metaMes) * 100)}%` }} /></div>
-          <span>{faltam === 0 ? `Meta batida! Hora de cobrar: ${dados.premioMes}` : `Faltam ${faltam} pra ganhar: ${dados.premioMes}`}</span>
+          <div className="resumo-premio">
+            {foto && <img src={foto} alt="" />}
+            <div>
+              <strong>{noMes}/{premio.meta} treinos no mês</strong>
+              <span>
+                {faltam === 0
+                  ? `Meta batida!${premio.nome ? ` ${premio.nome} é seu!` : ""}`
+                  : `Faltam ${faltam}${premio.nome ? ` pra ganhar: ${premio.nome}` : ""}`}
+              </span>
+            </div>
+          </div>
+          <div className="barra-meta"><div style={{ width: `${Math.min(100, (noMes / premio.meta) * 100)}%` }} /></div>
         </div>
+        {novas.length > 0 && (
+          <div className="resumo-medalhas">
+            <span className="etiqueta limao">{novas.length === 1 ? "Medalha nova!" : `${novas.length} medalhas novas!`}</span>
+            {novas.slice(0, 3).map((m) => (
+              <div key={m.id} className="resumo-medalha">
+                <span className="medalha-icone"><IconeTrofeu size={18} /></span>
+                <div><strong>{m.nome}</strong><span>{m.descricao}</span></div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <button className="botao limao grande" onClick={sair}>Voltar pro início</button>
     </section>

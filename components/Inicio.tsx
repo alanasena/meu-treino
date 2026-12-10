@@ -2,7 +2,9 @@
 
 import { Dados } from "@/lib/tipos";
 import { idDoDia, hojeISO } from "@/lib/armazenamento";
-import { IconeSeta, IconeCheck, IconeTrofeu, IconeFlecha } from "./Icones";
+import { IconeSeta, IconeCheck, IconeFlecha } from "./Icones";
+import PremioMes from "./PremioMes";
+import MapaCorpo from "./MapaCorpo";
 
 const SEMANA = ["S", "T", "Q", "Q", "S"];
 
@@ -17,17 +19,20 @@ function diasDaSemana() {
   });
 }
 
-type Props = { dados: Dados; comecar: (diaId: string) => void; continuar: () => void };
+type Props = {
+  dados: Dados;
+  atualizar: (fn: (d: Dados) => Dados) => void;
+  comecar: (diaId: string) => void;
+  continuar: () => void;
+};
 
-export default function Inicio({ dados, comecar, continuar }: Props) {
+export default function Inicio({ dados, atualizar, comecar, continuar }: Props) {
   const hoje = hojeISO();
   const hojeId = idDoDia();
   const treinoHoje = dados.treinos.find((t) => t.id === hojeId);
   const feitos = new Set(dados.diasTreinados);
   const semana = diasDaSemana();
   const naSemana = semana.filter((d) => feitos.has(d)).length;
-  const noMes = dados.diasTreinados.filter((d) => d.startsWith(hoje.slice(0, 7))).length;
-  const faltam = Math.max(0, dados.metaMes - noMes);
   const jaTreinouHoje = feitos.has(hoje);
 
   const data = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
@@ -63,6 +68,8 @@ export default function Inicio({ dados, comecar, continuar }: Props) {
         </div>
       )}
 
+      <PremioMes dados={dados} atualizar={atualizar} />
+
       <div className="card">
         <div className="card-linha">
           <strong>Esta semana</strong>
@@ -77,13 +84,7 @@ export default function Inicio({ dados, comecar, continuar }: Props) {
         </div>
       </div>
 
-      <div className="card meta-mini">
-        <div className="card-linha">
-          <strong><IconeTrofeu size={16} /> {noMes}/{dados.metaMes} treinos no mês</strong>
-        </div>
-        <div className="barra-meta clara"><div style={{ width: `${Math.min(100, (noMes / dados.metaMes) * 100)}%` }} /></div>
-        <span className="sub">{faltam === 0 ? `Meta batida! ${dados.premioMes} liberado` : `Faltam ${faltam} pra ganhar: ${dados.premioMes}`}</span>
-      </div>
+      <MapaCorpo dados={dados} />
 
       <h2 className="secao">Outro treino</h2>
       <div className="card lista">
