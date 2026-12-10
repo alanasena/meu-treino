@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Meu treino, minhas cargas e minha constância",
   manifest: "/manifest.json",
   appleWebApp: { capable: true, title: "Meu Treino", statusBarStyle: "default" },
-  icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
+  icons: { icon: "/icon-192.png?v=2", apple: "/apple-touch-icon.png?v=2" },
 };
 
 export const viewport: Viewport = {
