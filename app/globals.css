@@ -809,7 +809,8 @@ a { color: inherit; }
 .mapa.novo .mapa-mini-corpos { width: 100px; }
 /* a ilustração tem bastante margem: aproxima o corpo sem cortar nem distorcer */
 .mapa.novo .mapa-corpos figure { overflow: hidden; }
-.mapa.novo .corpo-feminino { width: 150%; margin: -4% 0 -2% -25%; }
+/* o figure já centraliza (flex); o corpo fica maior que a coluna e as sobras laterais da imagem são cortadas por igual */
+.mapa.novo .mapa-corpos figure > .corpo-feminino { width: 150%; max-width: 260px; flex-shrink: 0; margin: -4% 0 -2%; }
 .mapa.novo .mapa-mini-corpos { overflow: hidden; display: flex; }
 .mapa.novo .mapa-mini-corpos > div { width: 50%; overflow: hidden; }
 .mapa.novo .mapa-mini-corpos .corpo-feminino { width: 124%; margin-left: -12%; }
