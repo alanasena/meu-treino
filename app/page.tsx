@@ -1,0 +1,140 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { carregar, salvar, hojeISO, treinoDoDia, ultimaVez, novoId } from "@/lib/armazenamento";
+import { Dados, Registro } from "@/lib/tipos";
+import { carregarCatalogo, melhorGif, limparCatalogoAntigo } from "@/lib/catalogo";
+import { INSTRUCOES } from "@/lib/treinoPadrao";
+import { FOTOS } from "@/lib/fotos";
+import Inicio from "@/components/Inicio";
+import Treinando, { Resumo } from "@/components/Treinando";
+import Calendario from "@/components/Calendario";
+import MeusTreinos from "@/components/MeusTreinos";
+import RegistrarOffline from "@/components/RegistrarOffline";
+import { IconeHalter, IconeCalendario, IconeLista } from "@/components/Icones";
+
+type Aba = "inicio" | "treino" | "constancia" | "meus";
+
+export default function Home() {
+  const [dados, setDados] = useState<Dados | null>(null);
+  const [aba, setAba] = useState<Aba>("inicio");
+  const [resumo, setResumo] = useState<Registro | null>(null);
+
+  useEffect(() => {
+    const d = carregar();
+    // fichas salvas antes desta versão ganham as instruções em texto
+    for (const t of d.treinos) {
+      for (const x of [...t.exercicios, ...t.mobilidade]) {
+        x.instrucoes ??= INSTRUCOES[x.nome] ?? "";
+        x.fotos ??= FOTOS[x.nome];
+      }
+    }
+    setDados(d);
+    salvar(d);
+    if (d.ativo) setAba("treino");
+    limparCatalogoAntigo();
+
+    // Acha o GIF de cada item UMA vez e guarda só o ID. Depois disso o app não
+    // chama mais a API pra esses itens. Se a API estiver fora, tenta na próxima vez.
+    const pendentes = d.treinos.flatMap((t) => [...t.exercicios, ...t.mobilidade]).filter((x) => !x.gif && !x.semGif && x.busca);
+    if (pendentes.length) {
+      carregarCatalogo()
+        .then((lista) =>
+          setDados((atual) => {
+            if (!atual) return atual;
+            const novo = structuredClone(atual);
+            for (const t of novo.treinos) {
+              for (const x of [...t.exercicios, ...t.mobilidade]) {
+                if (x.gif || x.semGif || !x.busca) continue;
+                const achado = melhorGif(lista, x.busca);
+                if (achado) x.gif = achado.id;
+                else x.semGif = true; // mostra as instruções em texto
+              }
+            }
+            salvar(novo);
+            return novo;
+          })
+        )
+        .catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [aba]);
+
+  const atualizar = (fn: (d: Dados) => Dados) => {
+    setDados((atual) => {
+      if (!atual) return atual;
+      const novo = fn(structuredClone(atual));
+      salvar(novo);
+      return novo;
+    });
+  };
+
+  if (!dados) return null;
+
+  if (resumo)
+    return (
+      <main className="app">
+        <Resumo registro={resumo} dados={dados} sair={() => { setResumo(null); setAba("inicio"); }} />
+      </main>
+    );
+
+  const comecar = (diaId: string) => {
+    atualizar((d) => {
+      const t = treinoDoDia(d, diaId)!;
+      const series: Record<string, { kg: string; reps: string; feita: boolean }[]> = {};
+      for (const e of t.exercicios) {
+        const antes = ultimaVez(d, e.id);
+        series[e.id] = Array.from({ length: e.series }, (_, i) => ({
+          kg: antes?.[i]?.kg ?? antes?.[antes.length - 1]?.kg ?? "",
+          reps: "",
+          feita: false,
+        }));
+      }
+      d.ativo = {
+        id: novoId("r"),
+        data: hojeISO(),
+        diaId,
+        nome: `${t.dia} · ${t.foco}`,
+        inicio: Date.now(),
+        mobilidadeFeita: false,
+        cardioFeito: false,
+        series,
+      };
+      return d;
+    });
+    setAba("treino");
+  };
+
+  return (
+    <main className="app">
+      {aba === "inicio" && <Inicio dados={dados} comecar={comecar} continuar={() => setAba("treino")} />}
+      {aba === "treino" && dados.ativo && (
+        <Treinando dados={dados} atualizar={atualizar} sair={() => setAba("inicio")} terminou={setResumo} />
+      )}
+      {aba === "treino" && !dados.ativo && <Inicio dados={dados} comecar={comecar} continuar={() => setAba("treino")} />}
+      {aba === "constancia" && <Calendario dados={dados} atualizar={atualizar} />}
+      {aba === "meus" && <MeusTreinos dados={dados} atualizar={atualizar} />}
+      <RegistrarOffline />
+
+      {aba !== "treino" && (
+        <nav className="abas">
+          <button className={aba === "inicio" ? "on" : ""} onClick={() => setAba("inicio")}>
+            <IconeHalter size={22} />
+            <span>Treino</span>
+          </button>
+          <button className={aba === "constancia" ? "on" : ""} onClick={() => setAba("constancia")}>
+            <IconeCalendario size={22} />
+            <span>Constância</span>
+          </button>
+          <button className={aba === "meus" ? "on" : ""} onClick={() => setAba("meus")}>
+            <IconeLista size={22} />
+            <span>Meus treinos</span>
+          </button>
+        </nav>
+      )}
+    </main>
+  );
+}

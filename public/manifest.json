@@ -1,0 +1,13 @@
+{
+  "name": "Meu Treino",
+  "short_name": "Meu Treino",
+  "description": "Meu treino, minhas cargas e minha constância",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f2ec",
+  "theme_color": "#f2f2ec",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
