@@ -34,3 +34,10 @@ npm run dev
 GIFs dos exercícios: [ExerciseDB](https://exercisedb.dev) (API grátis V1). Pelos termos de uso, os dados e mídias da API não são armazenados pelo app: só o ID do exercício escolhido fica salvo.
 
 Fotos dos exercícios: [Free Exercise DB](https://github.com/yuhonas/free-exercise-db) (domínio público).
+
+## Mapa muscular
+- Corpo feminino (frente e costas) da biblioteca [js-rich-body-highlighter](https://github.com/crmapache/js-rich-body-highlighter), licença MIT. As imagens ficam em `public/corpo/` pra funcionar offline.
+- A biblioteca não tem adutores: a região foi marcada em `lib/mapaMuscular.ts`, por cima da própria ilustração, e recortada do quadríceps.
+
+## Ilustrações dos exercícios
+- `public/demonstracoes/` (posição inicial e final), ligadas à ficha por `lib/demonstracoes.json` (vem do `indice.json`). Funcionam sem internet.

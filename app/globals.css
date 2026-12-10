@@ -802,3 +802,14 @@ a { color: inherit; }
 .demo-zoom-troca { display: flex; gap: 8px; }
 .demo-zoom-troca button { padding: 10px 16px; border-radius: 99px; background: rgba(255,255,255,.15); color: #fff; font-weight: 800; font-size: 14px; }
 .demo-zoom-troca button.on { background: var(--limao); color: #111; }
+
+/* mapa muscular (js-rich-body-highlighter) */
+.corpo-feminino svg path[data-muscle-id="quadriceps_female"] { fill-rule: evenodd; }
+.mapa.novo .mapa-corpos figure { min-width: 0; }
+.mapa.novo .mapa-mini-corpos { width: 100px; }
+/* a ilustração tem bastante margem: aproxima o corpo sem cortar nem distorcer */
+.mapa.novo .mapa-corpos figure { overflow: hidden; }
+.mapa.novo .corpo-feminino { width: 150%; margin: -4% 0 -2% -25%; }
+.mapa.novo .mapa-mini-corpos { overflow: hidden; display: flex; }
+.mapa.novo .mapa-mini-corpos > div { width: 50%; overflow: hidden; }
+.mapa.novo .mapa-mini-corpos .corpo-feminino { width: 124%; margin-left: -12%; }

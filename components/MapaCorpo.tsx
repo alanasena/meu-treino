@@ -1,38 +1,21 @@
 "use client";
 
-import Model, { IExerciseData, Muscle } from "react-body-highlighter";
+import CorpoFeminino from "./CorpoFeminino";
+import { GRUPOS_DO_MAPA as MUSCULOS, nivel } from "@/lib/mapaMuscular";
+import { corSegura } from "@/lib/cores";
 import { Dados, Grupo } from "@/lib/tipos";
 import { seriesDaSemana, NOME_GRUPO } from "@/lib/conquistas";
 import { useAberto } from "@/lib/abertos";
 import { useAjustes, estaEscuro } from "@/lib/ajustes";
-import { tonsDa } from "@/lib/cores";
 import { IconeBaixo } from "./Icones";
 
-// Cada grupo do app vira os músculos do desenho
-const MUSCULOS: Record<Grupo, Muscle[]> = {
-  gluteo: ["gluteal", "abductors"],
-  posterior: ["hamstring"],
-  quadriceps: ["quadriceps"],
-  adutores: ["adductor"],
-  panturrilha: ["calves", "left-soleus", "right-soleus"],
-  costas: ["upper-back", "trapezius", "lower-back"],
-  peito: ["chest"],
-  ombro: ["front-deltoids", "back-deltoids"],
-  biceps: ["biceps", "forearm"],
-  triceps: ["triceps"],
-  abdomen: ["abs", "obliques"],
-};
 
-// níveis de cor: pouco, médio, bem treinado
-const nivel = (series: number) => (series >= 10 ? 3 : series >= 5 ? 2 : series > 0 ? 1 : 0);
 
 export default function MapaCorpo({ dados }: { dados: Dados }) {
   const [aj] = useAjustes();
-  const CORES = tonsDa(aj.cor, estaEscuro(aj.tema)).mapa;
+  const escuro = estaEscuro(aj.tema);
+  const cor = corSegura(aj.cor);
   const series = seriesDaSemana(dados);
-  const data: IExerciseData[] = (Object.keys(MUSCULOS) as Grupo[])
-    .filter((g) => nivel(series[g] ?? 0) > 0)
-    .map((g) => ({ name: NOME_GRUPO[g], muscles: MUSCULOS[g], frequency: nivel(series[g] ?? 0) }));
 
   const treinados = (Object.keys(MUSCULOS) as Grupo[]).filter((g) => (series[g] ?? 0) > 0);
   const faltando = (Object.keys(MUSCULOS) as Grupo[]).filter((g) => !series[g]);
@@ -41,10 +24,10 @@ export default function MapaCorpo({ dados }: { dados: Dados }) {
   if (!aberto) {
     // fechadinho: os dois bonequinhos pequenos do lado do título
     return (
-      <button className="card mapa mini" onClick={alternar}>
+      <button className="card mapa mini novo" onClick={alternar}>
         <span className="mapa-mini-corpos">
-          <Model data={data} type="anterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
-          <Model data={data} type="posterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+          <CorpoFeminino series={series} cor={cor} escuro={escuro} lado="front" />
+          <CorpoFeminino series={series} cor={cor} escuro={escuro} lado="back" />
         </span>
         <span className="mapa-mini-texto">
           <strong>Músculos da semana</strong>
@@ -57,24 +40,24 @@ export default function MapaCorpo({ dados }: { dados: Dados }) {
   }
 
   return (
-    <div className="card mapa" role="button" onClick={alternar}>
+    <div className="card mapa novo" role="button" onClick={alternar}>
       <div className="card-linha">
         <strong>Músculos da semana</strong>
         <span className="sub mapa-topo-dir">{treinados.length}/11 grupos <span className="seta-retratil aberta"><IconeBaixo size={16} /></span></span>
       </div>
       <div className="mapa-corpos">
         <figure>
-          <Model data={data} type="anterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+          <CorpoFeminino series={series} cor={cor} escuro={escuro} lado="front" />
           <figcaption>Frente</figcaption>
         </figure>
         <figure>
-          <Model data={data} type="posterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+          <CorpoFeminino series={series} cor={cor} escuro={escuro} lado="back" />
           <figcaption>Costas</figcaption>
         </figure>
       </div>
       <div className="mapa-legenda">
-        {CORES.map((c, i) => (
-          <span key={c}><i style={{ background: c }} />{["Pouco", "Bom", "Bem treinado"][i]}</span>
+        {[0.38, 0.66, 0.95].map((o, i) => (
+          <span key={o}><i style={{ background: cor, opacity: 0.35 + o * 0.65 }} />{["Pouco", "Bom", "Bem treinado"][i]}</span>
         ))}
       </div>
       {treinados.length > 0 ? (
