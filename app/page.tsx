@@ -76,7 +76,7 @@ export default function Home() {
 
   // tema claro/escuro (e acompanha o celular no modo automático)
   useEffect(() => {
-    aplicarTema(lerAjustes().tema);
+    aplicarTema(lerAjustes().tema, lerAjustes().cor);
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const mudou = () => aplicarTema(lerAjustes().tema);
     mq.addEventListener?.("change", mudou);

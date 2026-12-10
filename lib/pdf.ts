@@ -4,6 +4,8 @@ import type { jsPDF as JsPDF } from "jspdf";
 import { Dados, Grupo } from "./tipos";
 import { hojeISO, mesDe, premioDoMes } from "./armazenamento";
 import { NOME_GRUPO } from "./conquistas";
+import { lerAjustes } from "./ajustes";
+import { tonsDa } from "./cores";
 import {
   numerosDoMes,
   recordes,
@@ -23,7 +25,8 @@ const limpo = (t: string) =>
 
 const M = 16; // margem (mm)
 const L = 210; // largura A4
-const LIMAO: [number, number, number] = [212, 255, 58];
+let LIMAO: [number, number, number] = [212, 255, 58];
+const atualizarCor = () => (LIMAO = tonsDa(lerAjustes().cor, false).rgb);
 const PRETO: [number, number, number] = [17, 17, 17];
 const SUAVE: [number, number, number] = [119, 119, 111];
 
@@ -31,6 +34,7 @@ class Folha {
   doc: JsPDF;
   y = 0;
   constructor(doc: JsPDF, titulo: string, sub: string) {
+    atualizarCor();
     this.doc = doc;
     this.cabecalho(titulo, sub);
   }

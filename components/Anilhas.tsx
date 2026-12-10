@@ -13,8 +13,8 @@ const BARRAS = [
 const ESTILO: Record<number, { h: number; cor: string }> = {
   25: { h: 96, cor: "#111" },
   20: { h: 90, cor: "#2b2b28" },
-  15: { h: 80, cor: "#8fb510" },
-  10: { h: 68, cor: "#d4ff3a" },
+  15: { h: 80, cor: "var(--limao-forte)" },
+  10: { h: 68, cor: "var(--limao)" },
   5: { h: 54, cor: "#b9b9b0" },
   2.5: { h: 44, cor: "#77776f" },
   1.25: { h: 36, cor: "#e6e6de" },

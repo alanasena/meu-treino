@@ -3,12 +3,13 @@
 import { useRef, useState } from "react";
 import { Dados } from "@/lib/tipos";
 import { useAjustes, Tema } from "@/lib/ajustes";
+import { PALETA, corSegura } from "@/lib/cores";
 import { falar, temVoz } from "@/lib/voz";
 import { compartilharArquivo } from "@/lib/compartilhar";
 import { gerarBackup, lerBackup } from "@/lib/backup";
 import { hojeISO, mesDe } from "@/lib/armazenamento";
 import { nomeDoMes } from "@/lib/evolucao";
-import { IconeVoltar, IconeDocumento, IconeCompartilhar, IconeLua, IconeSom, IconeBrilho } from "./Icones";
+import { IconeVoltar, IconeDocumento, IconeCompartilhar, IconeLua, IconeSom, IconeBrilho, IconeCheck } from "./Icones";
 
 type Props = { dados: Dados; trocarDados: (d: Dados) => void; voltar: () => void; abrirAssistente: () => void };
 
@@ -79,6 +80,27 @@ export default function Ajustes({ dados, trocarDados, voltar, abrirAssistente }:
               {t === "claro" ? "Claro" : t === "escuro" ? "Escuro" : "Igual ao celular"}
             </button>
           ))}
+        </div>
+        <strong className="rotulo-cor">Cor de destaque</strong>
+        <div className="paleta">
+          {PALETA.map((c) => (
+            <button key={c.hex} className={aj.cor.toLowerCase() === c.hex ? "on" : ""} onClick={() => mudar({ cor: c.hex })}>
+              <span className="bolinha" style={{ background: c.hex }}>{aj.cor.toLowerCase() === c.hex && <IconeCheck size={18} />}</span>
+              {c.nome}
+            </button>
+          ))}
+          <button className={PALETA.some((c) => c.hex === aj.cor.toLowerCase()) ? "" : "on"}>
+            <span className="bolinha outra" style={PALETA.some((c) => c.hex === aj.cor.toLowerCase()) ? undefined : { background: aj.cor }}>
+              {!PALETA.some((c) => c.hex === aj.cor.toLowerCase()) && <IconeCheck size={18} />}
+              <input type="color" value={aj.cor} onChange={(e) => mudar({ cor: corSegura(e.target.value) })} aria-label="Escolher outra cor" />
+            </span>
+            Outra
+          </button>
+        </div>
+        <div className="previa-cor">
+          <span className="botao limao">Botão</span>
+          <span className="etiqueta limao">Etiqueta</span>
+          <span className="bola ok"><IconeCheck size={14} /></span>
         </div>
       </div>
 

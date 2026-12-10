@@ -4,6 +4,8 @@ import Model, { IExerciseData, Muscle } from "react-body-highlighter";
 import { Dados, Grupo } from "@/lib/tipos";
 import { seriesDaSemana, NOME_GRUPO } from "@/lib/conquistas";
 import { useAberto } from "@/lib/abertos";
+import { useAjustes, estaEscuro } from "@/lib/ajustes";
+import { tonsDa } from "@/lib/cores";
 import { IconeBaixo } from "./Icones";
 
 // Cada grupo do app vira os músculos do desenho
@@ -22,10 +24,11 @@ const MUSCULOS: Record<Grupo, Muscle[]> = {
 };
 
 // níveis de cor: pouco, médio, bem treinado
-const CORES = ["#e4ff8a", "#c6f22c", "#7fa30a"];
 const nivel = (series: number) => (series >= 10 ? 3 : series >= 5 ? 2 : series > 0 ? 1 : 0);
 
 export default function MapaCorpo({ dados }: { dados: Dados }) {
+  const [aj] = useAjustes();
+  const CORES = tonsDa(aj.cor, estaEscuro(aj.tema)).mapa;
   const series = seriesDaSemana(dados);
   const data: IExerciseData[] = (Object.keys(MUSCULOS) as Grupo[])
     .filter((g) => nivel(series[g] ?? 0) > 0)

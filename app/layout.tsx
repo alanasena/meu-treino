@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* aplica o tema antes de desenhar a tela, pra não piscar */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=(JSON.parse(localStorage.getItem("meu-treino-ajustes")||"{}").tema)||"claro";var e=t==="escuro"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.tema=e?"escuro":"claro";}catch(e){}`,
+            __html: `try{var a=JSON.parse(localStorage.getItem("meu-treino-ajustes")||"{}"),t=a.tema||"claro",e=t==="escuro"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches),r=document.documentElement;r.dataset.tema=e?"escuro":"claro";if(a.cor&&/^#[0-9a-f]{6}$/i.test(a.cor))r.style.setProperty("--limao",a.cor);}catch(e){}`,
           }}
         />
       </head>

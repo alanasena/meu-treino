@@ -24,11 +24,16 @@ export async function compartilharArquivo(blob: Blob, nome: string, titulo?: str
 }
 
 // ---------- imagens pra compartilhar ----------
-const LIMAO = "#d4ff3a";
+import { lerAjustes } from "./ajustes";
+import { corSegura } from "./cores";
+
+let LIMAO = "#d4ff3a";
+const atualizarCor = () => (LIMAO = corSegura(lerAjustes().cor));
 const PRETO = "#111111";
 const FONTE = '"Urbanist Variable", -apple-system, sans-serif';
 
 async function prepararFonte() {
+  atualizarCor();
   try {
     await Promise.all([document.fonts.load(`800 80px ${FONTE}`), document.fonts.load(`600 40px ${FONTE}`)]);
   } catch {}
