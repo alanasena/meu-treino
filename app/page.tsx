@@ -14,10 +14,13 @@ import Conquistas from "@/components/Conquistas";
 import Evolucao from "@/components/Evolucao";
 import { calcularMedalhas } from "@/lib/conquistas";
 import { sugerirCarga, seriesRapido, fmtKg } from "@/lib/inteligente";
+import Ajustes from "@/components/Ajustes";
+import Assistente from "@/components/Assistente";
+import { aplicarTema, lerAjustes } from "@/lib/ajustes";
 import RegistrarOffline from "@/components/RegistrarOffline";
 import { IconeHalter, IconeCalendario, IconeLista, IconeTrofeu, IconeGrafico } from "@/components/Icones";
 
-type Aba = "inicio" | "treino" | "constancia" | "evolucao" | "conquistas" | "meus";
+type Aba = "inicio" | "treino" | "constancia" | "evolucao" | "conquistas" | "meus" | "ajustes" | "assistente";
 
 export default function Home() {
   const [dados, setDados] = useState<Dados | null>(null);
@@ -70,6 +73,15 @@ export default function Home() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [aba]);
+
+  // tema claro/escuro (e acompanha o celular no modo automático)
+  useEffect(() => {
+    aplicarTema(lerAjustes().tema);
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const mudou = () => aplicarTema(lerAjustes().tema);
+    mq.addEventListener?.("change", mudou);
+    return () => mq.removeEventListener?.("change", mudou);
+  }, []);
 
   const atualizar = (fn: (d: Dados) => Dados) => {
     setDados((atual) => {
@@ -133,18 +145,40 @@ export default function Home() {
 
   return (
     <main className="app">
-      {aba === "inicio" && <Inicio dados={dados} atualizar={atualizar} comecar={comecar} continuar={() => setAba("treino")} />}
+      {aba === "inicio" && (
+        <Inicio
+          dados={dados}
+          atualizar={atualizar}
+          comecar={comecar}
+          continuar={() => setAba("treino")}
+          abrir={(t) => setAba(t)}
+        />
+      )}
+      {aba === "ajustes" && (
+        <Ajustes
+          dados={dados}
+          trocarDados={(d) => {
+            salvar(d);
+            setDados(d);
+          }}
+          voltar={() => setAba("inicio")}
+          abrirAssistente={() => setAba("assistente")}
+        />
+      )}
+      {aba === "assistente" && <Assistente dados={dados} voltar={() => setAba("inicio")} abrirAjustes={() => setAba("ajustes")} />}
       {aba === "treino" && dados.ativo && (
         <Treinando dados={dados} atualizar={atualizar} sair={() => setAba("inicio")} terminou={setResumo} />
       )}
-      {aba === "treino" && !dados.ativo && <Inicio dados={dados} atualizar={atualizar} comecar={comecar} continuar={() => setAba("treino")} />}
+      {aba === "treino" && !dados.ativo && (
+        <Inicio dados={dados} atualizar={atualizar} comecar={comecar} continuar={() => setAba("treino")} abrir={(t) => setAba(t)} />
+      )}
       {aba === "constancia" && <Calendario dados={dados} atualizar={atualizar} />}
       {aba === "evolucao" && <Evolucao dados={dados} atualizar={atualizar} />}
       {aba === "conquistas" && <Conquistas dados={dados} atualizar={atualizar} />}
       {aba === "meus" && <MeusTreinos dados={dados} atualizar={atualizar} />}
       <RegistrarOffline />
 
-      {aba !== "treino" && (
+      {aba !== "treino" && aba !== "ajustes" && aba !== "assistente" && (
         <nav className="abas">
           <button className={aba === "inicio" ? "on" : ""} onClick={() => setAba("inicio")}>
             <IconeHalter size={22} />

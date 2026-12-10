@@ -28,6 +28,7 @@ async function operar<T>(modo: IDBTransactionMode, fn: (s: IDBObjectStore) => ID
 export const salvarMidia = (chave: string, arquivo: Blob) => operar("readwrite", (s) => s.put(arquivo, chave));
 export const pegarMidia = (chave: string) => operar<Blob | undefined>("readonly", (s) => s.get(chave));
 export const apagarMidia = (chave: string) => operar("readwrite", (s) => s.delete(chave));
+export const listarMidias = () => operar<IDBValidKey[]>("readonly", (s) => s.getAllKeys());
 
 // Pede pro navegador não apagar o que está guardado
 export function pedirArmazenamentoPersistente() {

@@ -6,7 +6,7 @@ import { IconeSeta, IconeCheck, IconeFlecha } from "./Icones";
 import PremioMes from "./PremioMes";
 import MapaCorpo from "./MapaCorpo";
 import { duracaoEstimada, fimPrevisto } from "@/lib/inteligente";
-import { IconeRelogio } from "./Icones";
+import { IconeRelogio, IconeEngrenagem, IconeBrilho } from "./Icones";
 
 const SEMANA = ["S", "T", "Q", "Q", "S"];
 
@@ -26,9 +26,10 @@ type Props = {
   atualizar: (fn: (d: Dados) => Dados) => void;
   comecar: (diaId: string, rapido?: boolean) => void;
   continuar: () => void;
+  abrir: (tela: "ajustes" | "assistente") => void;
 };
 
-export default function Inicio({ dados, atualizar, comecar, continuar }: Props) {
+export default function Inicio({ dados, atualizar, comecar, continuar, abrir }: Props) {
   const hoje = hojeISO();
   const hojeId = idDoDia();
   const treinoHoje = dados.treinos.find((t) => t.id === hojeId);
@@ -42,9 +43,19 @@ export default function Inicio({ dados, atualizar, comecar, continuar }: Props) 
 
   return (
     <section className="tela">
-      <header className="cabecalho">
-        <span className="sub">{data.charAt(0).toUpperCase() + data.slice(1)}</span>
-        <h1 className="titulo">Oi, Alana</h1>
+      <header className="cabecalho com-botoes">
+        <div>
+          <span className="sub">{data.charAt(0).toUpperCase() + data.slice(1)}</span>
+          <h1 className="titulo">Oi, Alana</h1>
+        </div>
+        <div className="cabecalho-botoes">
+          <button className="icone-botao ia" onClick={() => abrir("assistente")} aria-label="Assistente">
+            <IconeBrilho size={20} />
+          </button>
+          <button className="icone-botao" onClick={() => abrir("ajustes")} aria-label="Ajustes">
+            <IconeEngrenagem size={20} />
+          </button>
+        </div>
       </header>
 
       {ativo ? (

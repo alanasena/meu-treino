@@ -7,11 +7,14 @@ import { Medalha } from "@/lib/conquistas";
 import { useMidia } from "@/lib/midia";
 import { ORIENTACOES } from "@/lib/treinoPadrao";
 import { useContagem, formatar, liberarSom, apitar, manterTelaAcesa } from "@/lib/timer";
-import { IconeCheck, IconeVoltar, IconeCorrida, IconeRelogio, IconeMais, IconeMenos, IconeTrofeu, IconeTrocar } from "./Icones";
+import { IconeCheck, IconeVoltar, IconeCorrida, IconeRelogio, IconeMais, IconeMenos, IconeTrofeu, IconeTrocar, IconeCompartilhar } from "./Icones";
 import Gif from "./Gif";
 import FolhaGif, { MudancaMidia } from "./FolhaGif";
 import Cardio from "./Cardio";
 import Anilhas from "./Anilhas";
+import { falar, liberarVoz } from "@/lib/voz";
+import { compartilharArquivo, imagemDoTreino } from "@/lib/compartilhar";
+import { nomeDoMes } from "@/lib/evolucao";
 import { mapaExercicios } from "@/lib/evolucao";
 import {
   sugerirCarga,
@@ -32,7 +35,7 @@ type Props = {
   terminou: (r: Registro) => void;
 };
 
-type Descanso = { fim: number; total: number; texto: string; exId: string; serie: number } | null;
+type Descanso = { fim: number; total: number; texto: string; exId: string; serie: number; fala: string } | null;
 
 function useRelogio() {
   const [agora, setAgora] = useState(Date.now());
@@ -77,11 +80,18 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
 
   const restante = useContagem(descanso?.fim ?? null, () => {
     apitar();
+    if (descanso) setTimeout(() => falar(descanso.fala), 800);
     manterTelaAcesa(false);
     setDescanso(null);
     setFimDescanso(true);
     setTimeout(() => setFimDescanso(false), 3500);
   });
+
+  // avisa com voz quando faltam 10 segundos
+  useEffect(() => {
+    if (descanso && restante === 10 && descanso.total > 20) falar("Dez segundos");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restante]);
 
   // conta séries
   const todas = exercicios.flatMap((e) => ativo.series[e.id] ?? []);
@@ -118,6 +128,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
     const proximo = ultimaSerieDoEx ? lista[idx + 1] : ex;
     if (!proximo) return; // acabou a musculação
     liberarSom();
+    liberarVoz();
     manterTelaAcesa(true);
     setFimDescanso(false);
     setDescanso({
@@ -126,6 +137,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
       fim: Date.now() + descansoDe(ex) * 1000,
       total: descansoDe(ex),
       texto: ultimaSerieDoEx ? `Próximo: ${proximo.nome}` : `Próxima: série ${i + 2}`,
+      fala: ultimaSerieDoEx ? `Bora! Agora é ${proximo.nome}.` : `Bora! Série ${i + 2} de ${ativo.series[ex.id].length}.`,
     });
   };
 
@@ -581,6 +593,25 @@ export function Resumo({ registro, dados, novas, sair }: { registro: Registro; d
   const noMes = dados.diasTreinados.filter((d) => d.startsWith(mes)).length;
   const faltam = Math.max(0, premio.meta - noMes);
   const foto = useMidia(premio.foto);
+  const [gerando, setGerando] = useState(false);
+  const compartilhar = async () => {
+    setGerando(true);
+    try {
+      const img = await imagemDoTreino({
+        foco: treinoDoDia(dados, registro.diaId)?.foco ?? registro.nome,
+        data: new Date(registro.inicio).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }),
+        duracao: tempoLongo((registro.fim ?? Date.now()) - registro.inicio),
+        series: series.length,
+        kg: Math.round(volume),
+        noMes,
+        meta: premio.meta,
+        mes: nomeDoMes(mes),
+      });
+      await compartilharArquivo(img, "treino.png", "Treino feito!");
+    } finally {
+      setGerando(false);
+    }
+  };
   return (
     <section className="tela-cheia escura resumo">
       <div className="resumo-centro">
@@ -589,7 +620,7 @@ export function Resumo({ registro, dados, novas, sair }: { registro: Registro; d
         <p>{registro.nome}</p>
         <div className="resumo-numeros">
           <div><strong>{tempoLongo((registro.fim ?? Date.now()) - registro.inicio)}</strong><span>duração</span></div>
-          <div><strong>{series.length}</strong><span>séries</span></div>
+          <div><strong>{series.length}</strong><span>{series.length === 1 ? "série" : "séries"}</span></div>
           <div><strong>{Math.round(volume).toLocaleString("pt-BR")}</strong><span>kg levantados</span></div>
         </div>
         <div className="resumo-meta">
@@ -618,7 +649,12 @@ export function Resumo({ registro, dados, novas, sair }: { registro: Registro; d
           </div>
         )}
       </div>
-      <button className="botao limao grande" onClick={sair}>Voltar pro início</button>
+      <div className="resumo-botoes">
+        <button className="botao grafite grande" onClick={compartilhar} disabled={gerando}>
+          <IconeCompartilhar size={18} /> {gerando ? "Preparando…" : "Compartilhar"}
+        </button>
+        <button className="botao limao grande" onClick={sair}>Voltar pro início</button>
+      </div>
     </section>
   );
 }

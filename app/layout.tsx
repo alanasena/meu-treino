@@ -20,7 +20,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        {/* aplica o tema antes de desenhar a tela, pra não piscar */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=(JSON.parse(localStorage.getItem("meu-treino-ajustes")||"{}").tema)||"claro";var e=t==="escuro"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.tema=e?"escuro":"claro";}catch(e){}`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

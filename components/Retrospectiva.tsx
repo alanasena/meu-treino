@@ -5,7 +5,8 @@ import { Dados } from "@/lib/tipos";
 import { retrospectiva } from "@/lib/evolucao";
 import { NOME_GRUPO } from "@/lib/conquistas";
 import { useMidia } from "@/lib/midia";
-import { IconeTrofeu } from "./Icones";
+import { IconeTrofeu, IconeCompartilhar } from "./Icones";
+import { compartilharArquivo, imagemDoMes } from "@/lib/compartilhar";
 
 const TEMPO = 6000; // cada tela fica 6 segundos
 
@@ -237,6 +238,25 @@ export default function Retrospectiva({ dados, mes, fechar }: { dados: Dados; me
       </div>
       {ultima && (
         <div className="w-rodape">
+          {r.treinos > 0 && (
+            <button
+              className="botao grande w-compartilhar"
+              onClick={async () => {
+                const img = await imagemDoMes({
+                  mes: r.nomeMes,
+                  treinos: r.treinos,
+                  tempo,
+                  kg: r.volume,
+                  recordes: r.recordes.length,
+                  diaFavorito: r.diaFavorito ? r.diaFavorito[0].toUpperCase() + r.diaFavorito.slice(1) : null,
+                  musculo: r.grupo ? NOME_GRUPO[r.grupo.grupo] : null,
+                });
+                compartilharArquivo(img, `retrospectiva-${r.mes}.png`, "Minha retrospectiva");
+              }}
+            >
+              <IconeCompartilhar size={18} /> Compartilhar
+            </button>
+          )}
           <button className="botao grande" onClick={fechar}>Fechar</button>
         </div>
       )}
