@@ -42,7 +42,6 @@ export default function Home() {
     }
     setDados(d);
     salvar(d);
-    if (d.ativo) setAba("treino");
     limparCatalogoAntigo();
 
     // Acha o GIF de cada item UMA vez e guarda só o ID. Depois disso o app não

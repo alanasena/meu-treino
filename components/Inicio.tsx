@@ -59,11 +59,21 @@ export default function Inicio({ dados, atualizar, comecar, continuar, abrir }: 
       </header>
 
       {ativo ? (
-        <button className="card preto destaque" onClick={continuar}>
-          <span className="etiqueta limao">Treino em andamento</span>
+        <div className="card preto destaque">
+          <span className="etiqueta limao">
+            {ativo.data === hoje ? "Treino em andamento" : "Esse treino ficou aberto"}
+          </span>
           <span className="destaque-nome">{ativo.nome}</span>
-          <span className="botao limao grande">Continuar treino <IconeFlecha /></span>
-        </button>
+          <button className="botao limao grande" onClick={continuar}>Continuar treino <IconeFlecha /></button>
+          <button
+            className="botao grafite rapido"
+            onClick={() => {
+              if (confirm("Descartar esse treino aberto? O que foi anotado nele vai sumir.")) atualizar((d) => ({ ...d, ativo: undefined }));
+            }}
+          >
+            Não tô treinando · descartar
+          </button>
+        </div>
       ) : treinoHoje ? (
         <div className="card preto destaque">
           <span className="etiqueta limao">{jaTreinouHoje ? "Hoje já foi! Quer repetir?" : "Treino de hoje"}</span>
