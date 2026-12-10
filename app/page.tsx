@@ -13,6 +13,7 @@ import MeusTreinos from "@/components/MeusTreinos";
 import Conquistas from "@/components/Conquistas";
 import Evolucao from "@/components/Evolucao";
 import { calcularMedalhas } from "@/lib/conquistas";
+import { sugerirCarga, seriesRapido, fmtKg } from "@/lib/inteligente";
 import RegistrarOffline from "@/components/RegistrarOffline";
 import { IconeHalter, IconeCalendario, IconeLista, IconeTrofeu, IconeGrafico } from "@/components/Icones";
 
@@ -99,14 +100,17 @@ export default function Home() {
     );
   }
 
-  const comecar = (diaId: string) => {
+  const comecar = (diaId: string, rapido = false) => {
     atualizar((d) => {
       const t = treinoDoDia(d, diaId)!;
       const series: Record<string, { kg: string; reps: string; feita: boolean }[]> = {};
       for (const e of t.exercicios) {
         const antes = ultimaVez(d, e.id);
-        series[e.id] = Array.from({ length: e.series }, (_, i) => ({
-          kg: antes?.[i]?.kg ?? antes?.[antes.length - 1]?.kg ?? "",
+        const sug = sugerirCarga(d, e);
+        // se a sugestão é subir ou baixar, já preenche com o peso sugerido
+        const kgSug = sug.kg && (sug.tipo === "subir" || sug.tipo === "baixar") ? fmtKg(sug.kg) : null;
+        series[e.id] = Array.from({ length: rapido ? seriesRapido(e) : e.series }, (_, i) => ({
+          kg: kgSug ?? antes?.[i]?.kg ?? antes?.[antes.length - 1]?.kg ?? "",
           reps: "",
           feita: false,
         }));
@@ -120,6 +124,7 @@ export default function Home() {
         mobilidadeFeita: false,
         cardioFeito: false,
         series,
+        modo: rapido ? "rapido" : "normal",
       };
       return d;
     });

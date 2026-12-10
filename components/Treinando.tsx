@@ -7,10 +7,23 @@ import { Medalha } from "@/lib/conquistas";
 import { useMidia } from "@/lib/midia";
 import { ORIENTACOES } from "@/lib/treinoPadrao";
 import { useContagem, formatar, liberarSom, apitar, manterTelaAcesa } from "@/lib/timer";
-import { IconeCheck, IconeVoltar, IconeCorrida, IconeRelogio, IconeMais, IconeMenos, IconeTrofeu } from "./Icones";
+import { IconeCheck, IconeVoltar, IconeCorrida, IconeRelogio, IconeMais, IconeMenos, IconeTrofeu, IconeTrocar } from "./Icones";
 import Gif from "./Gif";
 import FolhaGif, { MudancaMidia } from "./FolhaGif";
 import Cardio from "./Cardio";
+import Anilhas from "./Anilhas";
+import { mapaExercicios } from "@/lib/evolucao";
+import {
+  sugerirCarga,
+  treinosSemMelhorar,
+  LIMITE_PLATO,
+  DICA_PLATO,
+  descansoRapido,
+  cardioRapido,
+  substitutos,
+  duracaoEstimada,
+  fimPrevisto,
+} from "@/lib/inteligente";
 
 type Props = {
   dados: Dados;
@@ -19,7 +32,7 @@ type Props = {
   terminou: (r: Registro) => void;
 };
 
-type Descanso = { fim: number; total: number; texto: string } | null;
+type Descanso = { fim: number; total: number; texto: string; exId: string; serie: number } | null;
 
 function useRelogio() {
   const [agora, setAgora] = useState(Date.now());
@@ -49,6 +62,18 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
   const [folha, setFolha] = useState<{ tipo: "ex" | "mob"; id: string } | null>(null);
   const [cardioAberto, setCardioAberto] = useState(false);
   const [finalizando, setFinalizando] = useState(false);
+  const [anilhas, setAnilhas] = useState<{ kg: number } | null>(null);
+  const [ocupado, setOcupado] = useState<string | null>(null);
+  const [verDicaPlato, setVerDicaPlato] = useState<string | null>(null);
+
+  // exercícios de hoje, na ordem de hoje (pode ter troca por aparelho ocupado)
+  const mapa = mapaExercicios(dados);
+  const ids = ativo.ordem ?? treino.exercicios.map((e) => e.id);
+  const exercicios = ids.map((id) => mapa.get(id)).filter((e): e is Exercicio => !!e);
+  const rapido = ativo.modo === "rapido";
+  const descansoDe = (ex: Exercicio) => (rapido ? descansoRapido(ex.descanso) : ex.descanso);
+  const minutosCardio = rapido ? cardioRapido(treino.cardio.minutos) : treino.cardio.minutos;
+  const previsto = duracaoEstimada(dados, treino, rapido).minutos;
 
   const restante = useContagem(descanso?.fim ?? null, () => {
     apitar();
@@ -59,7 +84,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
   });
 
   // conta séries
-  const todas = treino.exercicios.flatMap((e) => ativo.series[e.id] ?? []);
+  const todas = exercicios.flatMap((e) => ativo.series[e.id] ?? []);
   const feitas = todas.filter((s) => s.feita).length;
 
   const mexer = (fn: (r: Registro) => void) =>
@@ -70,7 +95,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
 
   const mexerExercicio = (exId: string, fn: (e: Exercicio) => void) =>
     atualizar((d) => {
-      const e = treinoDoDia(d, ativo.diaId)?.exercicios.find((x) => x.id === exId);
+      const e = d.treinos.flatMap((t) => t.exercicios).find((x) => x.id === exId);
       if (e) fn(e);
       return d;
     });
@@ -87,7 +112,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
     if (!vaiMarcar) return;
 
     // descanso começa sozinho
-    const lista = treino.exercicios;
+    const lista = exercicios;
     const idx = lista.findIndex((x) => x.id === ex.id);
     const ultimaSerieDoEx = i === ativo.series[ex.id].length - 1;
     const proximo = ultimaSerieDoEx ? lista[idx + 1] : ex;
@@ -96,8 +121,10 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
     manterTelaAcesa(true);
     setFimDescanso(false);
     setDescanso({
-      fim: Date.now() + ex.descanso * 1000,
-      total: ex.descanso,
+      exId: ex.id,
+      serie: i,
+      fim: Date.now() + descansoDe(ex) * 1000,
+      total: descansoDe(ex),
       texto: ultimaSerieDoEx ? `Próximo: ${proximo.nome}` : `Próxima: série ${i + 2}`,
     });
   };
@@ -127,7 +154,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
     return (
       <Cardio
         tipo={treino.cardio.tipo}
-        minutos={treino.cardio.minutos}
+        minutos={minutosCardio}
         fechar={() => setCardioAberto(false)}
         concluir={() => {
           mexer((r) => (r.cardioFeito = true));
@@ -138,7 +165,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
 
   const folhaItem =
     folha?.tipo === "ex"
-      ? treino.exercicios.find((e) => e.id === folha.id)
+      ? exercicios.find((e) => e.id === folha.id)
       : folha?.tipo === "mob"
         ? treino.mobilidade.find((m) => m.id === folha.id)
         : undefined;
@@ -147,7 +174,8 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
   const mudarMidia = (tipo: "ex" | "mob", id: string, m: MudancaMidia) =>
     atualizar((d) => {
       const t = d.treinos.find((x) => x.id === ativo.diaId);
-      const alvo = tipo === "ex" ? t?.exercicios.find((x) => x.id === id) : t?.mobilidade.find((x) => x.id === id);
+      const alvo =
+        tipo === "ex" ? d.treinos.flatMap((x) => x.exercicios).find((x) => x.id === id) : t?.mobilidade.find((x) => x.id === id);
       if (alvo) Object.assign(alvo, m);
       return d;
     });
@@ -168,7 +196,12 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
       <div className="progresso-treino">
         <div style={{ width: `${(feitas / Math.max(todas.length, 1)) * 100}%` }} />
       </div>
-      <p className="legenda-progresso">{feitas} de {todas.length} séries · {treino.foco}</p>
+      <p className="legenda-progresso">
+        {feitas} de {todas.length} séries · termina umas {fimPrevisto(Math.max(0, previsto - (agora - ativo.inicio) / 60000))}
+      </p>
+      {rapido && (
+        <p className="aviso-rapido"><IconeRelogio size={14} /> Modo rápido: 2 séries por exercício, descanso menor e cardio pela metade.</p>
+      )}
 
       {/* dicas da ficha */}
       <button className="card dicas" onClick={() => setVerDicas(!verDicas)}>
@@ -219,11 +252,15 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
       )}
 
       {/* exercícios */}
-      {treino.exercicios.map((ex, n) => {
+      {exercicios.map((ex, n) => {
         const series = ativo.series[ex.id] ?? [];
         const antes = ultimaVez(dados, ex.id);
         const proxima = series.findIndex((s) => !s.feita);
         const completo = series.length > 0 && proxima === -1;
+        const nenhumaFeita = series.every((s) => !s.feita);
+        const sug = sugerirCarga(dados, ex);
+        const travado = treinosSemMelhorar(dados, ex.id);
+        const original = ativo.trocas?.[ex.id] ? mapa.get(ativo.trocas[ex.id]) : null;
         return (
           <div key={ex.id} className={`card exercicio ${completo ? "completo" : ""}`}>
             <div className="ex-topo">
@@ -231,11 +268,24 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
               <div className="ex-nome">
                 <strong>{n + 1}. {ex.nome}</strong>
                 <span className="sub">
-                  {ex.series} × {ex.reps} · descanso {formatar(ex.descanso)}
+                  {series.length} × {ex.reps} · descanso {formatar(descansoDe(ex))}
                 </span>
               </div>
               {completo && <span className="selo-ok"><IconeCheck size={14} /></span>}
             </div>
+
+            {original && <p className="troca-hoje">Só hoje, no lugar de <b>{original.nome}</b></p>}
+            {!completo && (
+              <div className={`sugestao ${sug.tipo}`}>
+                <span className="sugestao-icone">{sug.tipo === "subir" ? "↑" : sug.tipo === "baixar" ? "↓" : sug.tipo === "novo" ? "★" : "="}</span>
+                <span>{sug.texto}</span>
+              </div>
+            )}
+            {travado >= LIMITE_PLATO && (
+              <button className="plato" onClick={() => setVerDicaPlato(verDicaPlato === ex.id ? null : ex.id)}>
+                <b>Travado há {travado} treinos</b> · {verDicaPlato === ex.id ? DICA_PLATO : "toque pra ver a dica"}
+              </button>
+            )}
 
             <div className="tabela">
               <div className="tab-linha cabeca">
@@ -287,6 +337,15 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
               >
                 <IconeMais size={14} /> Série
               </button>
+              <button
+                className="link"
+                onClick={() => setAnilhas({ kg: parseFloat((series[proxima]?.kg || series[series.length - 1]?.kg || "0").replace(",", ".")) || sug.kg || 20 })}
+              >
+                Anilhas
+              </button>
+              {nenhumaFeita && (
+                <button className="link" onClick={() => setOcupado(ex.id)}>Ocupado?</button>
+              )}
               {series.length > 1 && !series[series.length - 1].feita && (
                 <button className="link apagado" onClick={() => mexer((r) => r.series[ex.id].pop())}>
                   <IconeMenos size={14} /> Tirar série
@@ -323,7 +382,7 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
             <span className="icone-limao">{ativo.cardioFeito ? <IconeCheck /> : <IconeCorrida />}</span>
           </span>
           <span className="cardio-min">
-            {treino.cardio.minutos}
+            {minutosCardio}
             <small> min</small>
           </span>
           <span className="cardio-tipo">{treino.cardio.tipo}</span>
@@ -343,6 +402,28 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
               <div className="descanso-info">
                 <span className="descanso-tempo">{formatar(restante)}</span>
                 <span className="descanso-texto">Descanso · {descanso.texto}</span>
+              </div>
+              <div className="rir">
+                <span>Quantas reps ainda dava?</span>
+                <div>
+                  {[0, 1, 2, 3].map((v) => {
+                    const atual = ativo.series[descanso.exId]?.[descanso.serie]?.rir;
+                    return (
+                      <button
+                        key={v}
+                        className={atual === v ? "on" : ""}
+                        onClick={() =>
+                          mexer((r) => {
+                            const s = r.series[descanso.exId]?.[descanso.serie];
+                            if (s) s.rir = s.rir === v ? undefined : v;
+                          })
+                        }
+                      >
+                        {v === 3 ? "3+" : v}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
               <div className="descanso-botoes">
                 <button onClick={() => setDescanso((d) => d && { ...d, fim: Math.max(Date.now(), d.fim - 15000) })}>−15</button>
@@ -365,8 +446,91 @@ export default function Treinando({ dados, atualizar, sair, terminou }: Props) {
         />
       )}
 
+      {anilhas && <Anilhas kgInicial={anilhas.kg} fechar={() => setAnilhas(null)} />}
+
+      {ocupado && mapa.get(ocupado) && (
+        <FolhaOcupado
+          ex={mapa.get(ocupado)!}
+          opcoes={substitutos(dados, mapa.get(ocupado)!, ids)}
+          fechar={() => setOcupado(null)}
+          depois={() => {
+            mexer((r) => {
+              const ordem = (r.ordem ?? ids).filter((x) => x !== ocupado);
+              r.ordem = [...ordem, ocupado];
+            });
+            setOcupado(null);
+          }}
+          trocar={(sub) => {
+            mexer((r) => {
+              const ordem = r.ordem ?? ids;
+              r.ordem = ordem.map((x) => (x === ocupado ? sub.id : x));
+              const antesSub = ultimaVez(dados, sub.id);
+              const qtd = r.series[ocupado]?.length ?? sub.series;
+              r.series[sub.id] = Array.from({ length: qtd }, (_, k) => ({
+                kg: antesSub?.[k]?.kg ?? antesSub?.[antesSub.length - 1]?.kg ?? "",
+                reps: "",
+                feita: false,
+              }));
+              delete r.series[ocupado];
+              r.trocas = { ...(r.trocas ?? {}) };
+              const orig = r.trocas[ocupado] ?? ocupado; // se já era troca, guarda o original de verdade
+              delete r.trocas[ocupado];
+              if (orig !== sub.id) r.trocas[sub.id] = orig;
+            });
+            setOcupado(null);
+          }}
+        />
+      )}
+
       {finalizando && <FolhaAvaliacao fechar={() => setFinalizando(false)} salvar={finalizar} />}
     </section>
+  );
+}
+
+function FolhaOcupado({
+  ex,
+  opcoes,
+  fechar,
+  depois,
+  trocar,
+}: {
+  ex: Exercicio;
+  opcoes: Exercicio[];
+  fechar: () => void;
+  depois: () => void;
+  trocar: (e: Exercicio) => void;
+}) {
+  return (
+    <div className="fundo-folha" onClick={fechar}>
+      <div className="folha" onClick={(e) => e.stopPropagation()}>
+        <div className="folha-alca" />
+        <div className="folha-topo">
+          <strong>Aparelho ocupado</strong>
+          <button className="link" onClick={fechar}>Fechar</button>
+        </div>
+        <p className="sub">{ex.nome}</p>
+        <button className="botao preto grande" onClick={depois}>Fazer depois (vai pro final)</button>
+        {opcoes.length > 0 ? (
+          <>
+            <span className="rotulo">Ou trocar só hoje por:</span>
+            <div className="card lista borda">
+              {opcoes.map((o) => (
+                <button key={o.id} className="linha-lista" onClick={() => trocar(o)}>
+                  <div>
+                    <strong>{o.nome}</strong>
+                    <span className="sub">{o.series} × {o.reps}</span>
+                  </div>
+                  <IconeTrocar size={18} />
+                </button>
+              ))}
+            </div>
+            <p className="dica-pequena">A sua ficha não muda. A troca vale só pra hoje.</p>
+          </>
+        ) : (
+          <p className="dica-pequena">Não achei outro exercício do mesmo músculo nas suas fichas pra trocar.</p>
+        )}
+      </div>
+    </div>
   );
 }
 

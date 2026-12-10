@@ -49,7 +49,7 @@ export type DiaTreino = {
   cardio: { tipo: string; minutos: number };
 };
 
-export type SerieFeita = { kg: string; reps: string; feita: boolean };
+export type SerieFeita = { kg: string; reps: string; feita: boolean; rir?: number }; // rir: quantas reps ainda dava
 
 export type Avaliacao = { energia: number; disposicao: number; dificuldade: number; satisfacao: number };
 
@@ -65,6 +65,9 @@ export type Registro = {
   cardioFeito: boolean;
   series: Record<string, SerieFeita[]>; // por id do exercício
   avaliacao?: Avaliacao;
+  modo?: "normal" | "rapido";
+  ordem?: string[]; // ordem dos exercícios hoje (aparelho ocupado muda a ordem)
+  trocas?: Record<string, string>; // exercício trocado só hoje: substituto -> original
 };
 
 export type Premio = { nome: string; foto?: string; meta: number }; // foto: chave da imagem guardada no celular

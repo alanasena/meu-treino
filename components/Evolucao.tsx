@@ -16,6 +16,7 @@ import {
   mesesComTreino,
 } from "@/lib/evolucao";
 import { GraficoLinha, GraficoBarras } from "./Graficos";
+import { equilibrio, exerciciosTravados, DICA_PLATO } from "@/lib/inteligente";
 import Retrospectiva from "./Retrospectiva";
 import { IconeTrofeu, IconeLixo, IconeMais, IconeSeta } from "./Icones";
 
@@ -65,6 +66,8 @@ export default function Evolucao({ dados, atualizar }: Props) {
 
       <Carga dados={dados} />
       <Recordes dados={dados} />
+      <Travados dados={dados} />
+      <Equilibrio dados={dados} />
       <Semanas dados={dados} />
       <Musculos dados={dados} />
       <Medidas dados={dados} atualizar={atualizar} />
@@ -158,6 +161,56 @@ function Recordes({ dados }: { dados: Dados }) {
             {todos ? "Mostrar menos" : `Ver todos (${lista.length})`}
           </button>
         )}
+      </div>
+    </>
+  );
+}
+
+// ---------- platô ----------
+function Travados({ dados }: { dados: Dados }) {
+  const lista = exerciciosTravados(dados);
+  if (!lista.length) return null;
+  return (
+    <>
+      <h2 className="secao">Exercícios travados</h2>
+      <div className="card travados">
+        <p className="sub">Sem subir carga nem reps nos últimos treinos:</p>
+        <div className="chips">
+          {lista.map(({ ex, treinos }) => (
+            <span key={ex.id} className="chip-travado">{ex.nome} · {treinos} treinos</span>
+          ))}
+        </div>
+        <p className="dica-travado"><b>Dica:</b> {DICA_PLATO}</p>
+      </div>
+    </>
+  );
+}
+
+// ---------- equilíbrio ----------
+function Equilibrio({ dados }: { dados: Dados }) {
+  const eq = equilibrio(dados);
+  if (!eq.temDados) return null;
+  return (
+    <>
+      <h2 className="secao">Equilíbrio dos músculos</h2>
+      <div className="card equilibrio">
+        {eq.atras.length ? (
+          <p className="equilibrio-alerta">
+            <b>{eq.atras.map((g) => g.nome).join(", ")}</b> {eq.atras.length === 1 ? "está" : "estão"} ficando pra trás nas últimas 4 semanas.
+          </p>
+        ) : (
+          <p className="equilibrio-ok"><b>Tudo equilibrado!</b> Você está treinando os músculos na proporção da sua ficha.</p>
+        )}
+        <div className="equilibrio-lista">
+          {eq.grupos.map((g) => (
+            <div key={g.grupo} className={`eq-linha ${eq.atras.includes(g) ? "atras" : ""}`}>
+              <span>{g.nome}</span>
+              <div><i style={{ width: `${Math.min(100, g.pct)}%` }} /></div>
+              <strong>{g.pct}%</strong>
+            </div>
+          ))}
+        </div>
+        <p className="dica-pequena">Quanto você fez do que a sua ficha planeja (séries das últimas 4 semanas).</p>
       </div>
     </>
   );

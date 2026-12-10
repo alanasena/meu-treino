@@ -5,6 +5,8 @@ import { idDoDia, hojeISO } from "@/lib/armazenamento";
 import { IconeSeta, IconeCheck, IconeFlecha } from "./Icones";
 import PremioMes from "./PremioMes";
 import MapaCorpo from "./MapaCorpo";
+import { duracaoEstimada, fimPrevisto } from "@/lib/inteligente";
+import { IconeRelogio } from "./Icones";
 
 const SEMANA = ["S", "T", "Q", "Q", "S"];
 
@@ -22,7 +24,7 @@ function diasDaSemana() {
 type Props = {
   dados: Dados;
   atualizar: (fn: (d: Dados) => Dados) => void;
-  comecar: (diaId: string) => void;
+  comecar: (diaId: string, rapido?: boolean) => void;
   continuar: () => void;
 };
 
@@ -52,14 +54,20 @@ export default function Inicio({ dados, atualizar, comecar, continuar }: Props) 
           <span className="botao limao grande">Continuar treino <IconeFlecha /></span>
         </button>
       ) : treinoHoje ? (
-        <button className="card preto destaque" onClick={() => comecar(treinoHoje.id)}>
+        <div className="card preto destaque">
           <span className="etiqueta limao">{jaTreinouHoje ? "Hoje já foi! Quer repetir?" : "Treino de hoje"}</span>
           <span className="destaque-nome">{treinoHoje.foco}</span>
           <span className="destaque-info">
             {treinoHoje.dia} · {treinoHoje.exercicios.length} exercícios · cardio {treinoHoje.cardio.minutos} min
           </span>
-          <span className="botao limao grande">Começar treino <IconeFlecha /></span>
-        </button>
+          <span className="destaque-tempo">
+            <IconeRelogio size={14} /> Uns {duracaoEstimada(dados, treinoHoje).minutos} min · se começar agora, termina {fimPrevisto(duracaoEstimada(dados, treinoHoje).minutos)}
+          </span>
+          <button className="botao limao grande" onClick={() => comecar(treinoHoje.id)}>Começar treino <IconeFlecha /></button>
+          <button className="botao grafite rapido" onClick={() => comecar(treinoHoje.id, true)}>
+            Tô com pouco tempo · uns {duracaoEstimada(dados, treinoHoje, true).minutos} min
+          </button>
+        </div>
       ) : (
         <div className="card preto destaque">
           <span className="etiqueta limao">Hoje</span>
@@ -92,7 +100,7 @@ export default function Inicio({ dados, atualizar, comecar, continuar }: Props) 
           <button key={t.id} className="linha-lista" onClick={() => (ativo ? continuar() : comecar(t.id))}>
             <div>
               <strong>{t.dia}</strong>
-              <span className="sub">{t.foco}</span>
+              <span className="sub">{t.foco} · uns {duracaoEstimada(dados, t).minutos} min</span>
             </div>
             <IconeSeta />
           </button>

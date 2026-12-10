@@ -603,3 +603,58 @@ a { color: inherit; }
   .abas button { padding: 0 14px; }
   .barra-grupo { grid-template-columns: 84px minmax(0, 1fr) 26px; }
 }
+
+/* ---------- etapa 4: treino inteligente ---------- */
+.destaque-tempo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--limao); }
+.botao.rapido { width: 100%; padding: 13px; font-size: 15px; margin-top: -4px; }
+.aviso-rapido { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; background: var(--limao-claro); border-radius: 14px; padding: 10px 12px; }
+
+.sugestao { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.35; border-radius: 14px; padding: 9px 11px; background: var(--fundo); }
+.sugestao-icone { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--preto); color: #fff; font-size: 13px; font-weight: 800; }
+.sugestao.subir { background: var(--limao-claro); }
+.sugestao.subir .sugestao-icone { background: var(--limao); color: var(--preto); }
+.plato { text-align: left; font-size: 13px; font-weight: 600; line-height: 1.35; border-radius: 14px; padding: 9px 11px; background: #fff3e0; color: #6b3d00; }
+.plato b { font-weight: 800; }
+.troca-hoje { font-size: 13px; font-weight: 700; color: var(--suave); }
+.troca-hoje b { color: var(--preto); }
+.linha-acoes { flex-wrap: wrap; }
+.card.lista.borda { border: 2px solid var(--linha); padding: 0; }
+
+.rir { display: flex; align-items: center; gap: 8px; width: 100%; order: 3; }
+.rir > span { font-size: 12px; font-weight: 700; color: var(--cinza); flex: 1; }
+.rir > div { display: flex; gap: 5px; }
+.rir button { width: 36px; height: 32px; border-radius: 10px; background: var(--grafite); color: #fff; font-weight: 800; font-size: 14px; }
+.rir button.on { background: var(--limao); color: var(--preto); }
+.barra-descanso { flex-wrap: wrap; }
+
+.anilhas-total { display: grid; grid-template-columns: 54px 1fr 54px; gap: 10px; align-items: center; }
+.anilhas-total > button { height: 54px; border-radius: 16px; background: var(--fundo); font-size: 26px; font-weight: 800; }
+.anilhas-total label { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.anilhas-total input { text-align: center; font-size: 34px; font-weight: 800; padding: 6px; width: 100%; }
+.anilhas-total span { font-size: 12px; font-weight: 700; color: var(--suave); }
+.segmento.tres-opcoes { grid-template-columns: repeat(3, 1fr); border-radius: 16px; }
+.segmento.tres-opcoes button { border-radius: 12px; font-size: 13px; padding: 9px 4px; line-height: 1.2; }
+.segmento.tres-opcoes small { display: block; font-size: 11px; opacity: .8; }
+.anilhas-desenho { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 104px; background: var(--fundo); border-radius: 18px; padding: 4px 6px; overflow: hidden; }
+.anilha { width: 13px; border-radius: 4px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.anilhas-barra { width: 22px; height: 8px; background: #9a9a92; border-radius: 3px; flex-shrink: 0; }
+.anilhas-meio { min-width: 40px; height: 10px; background: #9a9a92; border-radius: 3px; font-size: 0; flex-shrink: 1; }
+.anilhas-msg { text-align: center; font-size: 16px; font-weight: 700; }
+.anilhas-msg small { display: block; font-size: 13px; color: var(--suave); }
+
+.travados { gap: 10px; }
+.chip-travado { font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 99px; background: #fff3e0; color: #6b3d00; }
+.dica-travado { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--suave); }
+.dica-travado b { color: var(--preto); }
+.equilibrio { gap: 10px; }
+.equilibrio-alerta, .equilibrio-ok { font-size: 14px; font-weight: 600; line-height: 1.4; border-radius: 14px; padding: 10px 12px; }
+.equilibrio-alerta { background: #fff3e0; color: #6b3d00; }
+.equilibrio-ok { background: var(--limao-claro); }
+.equilibrio-lista { display: flex; flex-direction: column; gap: 7px; }
+.eq-linha { display: grid; grid-template-columns: 92px minmax(0, 1fr) 40px; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.eq-linha > div { height: 10px; background: var(--fundo); border-radius: 99px; overflow: hidden; }
+.eq-linha i { display: block; height: 100%; background: var(--preto); border-radius: 99px; }
+.eq-linha.atras i { background: #e08a1e; }
+.eq-linha.atras { color: #6b3d00; }
+.eq-linha strong { text-align: right; }
+.anilhas-total > button { display: grid; place-items: center; padding: 0; width: 54px; color: var(--preto); }
