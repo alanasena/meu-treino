@@ -33,7 +33,7 @@ export function contextoDoTreino(dados: Dados) {
   const semana = seriesDaSemana(dados);
   linhas.push(`Séries por músculo nesta semana: ${Object.entries(semana).map(([g, v]) => `${NOME_GRUPO[g as keyof typeof NOME_GRUPO]} ${Math.round(v as number)}`).join(", ") || "nenhuma ainda"}.`);
 
-  const ult = [...dados.historico].sort((a, b) => b.inicio - a.inicio).slice(0, 8);
+  const ult = [...dados.historico].sort((a, b) => b.inicio - a.inicio).slice(0, 5);
   if (ult.length) {
     linhas.push("\n## Últimos treinos");
     for (const r of ult) {
@@ -45,7 +45,7 @@ export function contextoDoTreino(dados: Dados) {
     }
   }
 
-  const recs = recordes(dados).slice(0, 12);
+  const recs = recordes(dados).slice(0, 8);
   if (recs.length) linhas.push(`\n## Recordes\n${recs.map((r) => `${r.nome}: ${r.kg} kg × ${r.reps} (${r.data})`).join("; ")}`);
   const trav = exerciciosTravados(dados);
   if (trav.length) linhas.push(`Exercícios travados: ${trav.map((t) => `${t.ex.nome} (${t.treinos} treinos sem melhorar)`).join(", ")}.`);
@@ -66,10 +66,12 @@ Regras:
 - Você não é médica nem nutricionista: em dor, lesão, remédio ou dieta específica, oriente procurar um profissional.
 - Pode usar **negrito** e listas com "- ".`;
 
-// Acha o modelo "flash" mais novo que a chave consegue usar (os nomes mudam com o tempo)
+// Acha o modelo mais rápido que a chave pode usar: o "flash-lite" mais novo
+// (os nomes mudam com o tempo, por isso a lista é consultada e não fixa)
+const VERSAO_ESCOLHA = "v2:";
 async function escolherModelo(chave: string) {
   const salvo = lerAjustes().modeloIA;
-  if (salvo) return salvo;
+  if (salvo.startsWith(VERSAO_ESCOLHA)) return salvo.slice(VERSAO_ESCOLHA.length);
   try {
     const r = await fetch(`${API}/models?pageSize=200&key=${encodeURIComponent(chave)}`);
     if (r.ok) {
@@ -77,43 +79,94 @@ async function escolherModelo(chave: string) {
       const nomes: string[] = (j.models ?? [])
         .filter((m: any) => m.supportedGenerationMethods?.includes("generateContent"))
         .map((m: any) => String(m.name).replace("models/", ""))
-        .filter((n: string) => /^gemini-[\d.]+-flash$/.test(n));
-      const versao = (n: string) => parseFloat(n.split("-")[1]);
+        .filter((n: string) => /^gemini-[\d.]+-flash(-lite)?$/.test(n));
+      const versao = (n: string) => parseFloat(n.split("-")[1]) + (n.endsWith("-lite") ? 0.001 : 0);
       nomes.sort((a, b) => versao(b) - versao(a));
-      if (nomes[0]) {
-        salvarAjustes({ modeloIA: nomes[0] });
-        return nomes[0];
+      const escolhido = nomes.find((n) => n.endsWith("-lite")) ?? nomes[0];
+      if (escolhido) {
+        salvarAjustes({ modeloIA: VERSAO_ESCOLHA + escolhido });
+        return escolhido;
       }
     }
   } catch {}
-  return "gemini-flash-latest";
+  return "gemini-flash-lite-latest";
 }
 
-export async function perguntar(dados: Dados, conversa: Mensagem[]): Promise<string> {
+// Pede pro modelo não "pensar" antes de responder (é o que mais demora)
+function semPensar(modelo: string) {
+  const v = parseFloat(modelo.split("-")[1]);
+  if (isNaN(v)) return undefined;
+  return v < 3 ? { thinkingBudget: 0 } : { thinkingLevel: "minimal" };
+}
+let aceitaSemPensar = true;
+
+// Responde aos pouquinhos: o texto vai aparecendo enquanto o Gemini escreve
+export async function perguntar(dados: Dados, conversa: Mensagem[], aoEscrever?: (parcial: string) => void): Promise<string> {
   const chave = lerAjustes().chaveIA;
   if (!chave) throw new Error("sem-chave");
   if (!navigator.onLine) throw new Error("offline");
   const modelo = await escolherModelo(chave);
+  const pensar = aceitaSemPensar ? semPensar(modelo) : undefined;
   const corpo = {
     systemInstruction: { parts: [{ text: `${INSTRUCAO}\n\n# Dados da Alana\n${contextoDoTreino(dados)}` }] },
-    contents: conversa.slice(-12).map((m) => ({ role: m.quem === "eu" ? "user" : "model", parts: [{ text: m.texto }] })),
-    generationConfig: { temperature: 0.7, maxOutputTokens: 900 },
+    contents: conversa.slice(-8).map((m) => ({ role: m.quem === "eu" ? "user" : "model", parts: [{ text: m.texto }] })),
+    generationConfig: { temperature: 0.7, maxOutputTokens: 700, ...(pensar ? { thinkingConfig: pensar } : {}) },
   };
-  const r = await fetch(`${API}/models/${modelo}:generateContent?key=${encodeURIComponent(chave)}`, {
+  const r = await fetch(`${API}/models/${modelo}:streamGenerateContent?alt=sse&key=${encodeURIComponent(chave)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(corpo),
   });
   if (!r.ok) {
+    // se esse modelo não aceitar o "sem pensar", tenta de novo sem isso
+    if (r.status === 400 && pensar) {
+      aceitaSemPensar = false;
+      return perguntar(dados, conversa, aoEscrever);
+    }
     if (r.status === 404) salvarAjustes({ modeloIA: "" }); // modelo saiu do ar: escolhe outro na próxima
     if (r.status === 400 || r.status === 403) throw new Error("chave");
     if (r.status === 429) throw new Error("limite");
     throw new Error("erro");
   }
-  const j = await r.json();
-  const texto = j.candidates?.[0]?.content?.parts?.map((p: any) => p.text ?? "").join("").trim();
+
+  let texto = "";
+  const leitor = r.body?.getReader();
+  if (!leitor) {
+    texto = extrair(await r.text());
+  } else {
+    const dec = new TextDecoder();
+    let sobra = "";
+    for (;;) {
+      const { done, value } = await leitor.read();
+      if (done) break;
+      sobra += dec.decode(value, { stream: true });
+      const linhas = sobra.split("\n");
+      sobra = linhas.pop() ?? "";
+      for (const l of linhas) {
+        const t = extrair(l);
+        if (t) {
+          texto += t;
+          aoEscrever?.(texto);
+        }
+      }
+    }
+    texto += extrair(sobra);
+  }
+  texto = texto.trim();
   if (!texto) throw new Error("vazio");
   return texto;
+}
+
+// pega o texto de uma linha "data: {...}" do streaming
+function extrair(linha: string) {
+  const l = linha.trim();
+  if (!l.startsWith("data:")) return "";
+  try {
+    const j = JSON.parse(l.slice(5));
+    return (j.candidates?.[0]?.content?.parts ?? []).map((p: any) => (p.thought ? "" : p.text ?? "")).join("");
+  } catch {
+    return "";
+  }
 }
 
 export const ERROS: Record<string, string> = {

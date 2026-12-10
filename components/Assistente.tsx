@@ -64,9 +64,14 @@ export default function Assistente({ dados, voltar, abrirAjustes }: { dados: Dad
     setErro(null);
     setPensando(true);
     try {
-      const resposta = await perguntar(dados, nova);
+      // o texto vai aparecendo enquanto chega
+      const resposta = await perguntar(dados, nova, (parcial) => {
+        setPensando(false);
+        setMsgs([...nova, { quem: "ia", texto: parcial }]);
+      });
       setMsgs([...nova, { quem: "ia", texto: resposta }]);
     } catch (e: any) {
+      setMsgs(nova);
       setErro(ERROS[e?.message] ?? ERROS.erro);
     } finally {
       setPensando(false);
