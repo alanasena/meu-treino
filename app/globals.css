@@ -458,3 +458,32 @@ a { color: inherit; }
   .premio-anel { width: 92px; height: 92px; }
   .premio-anel strong { font-size: 34px; }
 }
+
+/* cartões retráteis */
+.seta-retratil { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: rgba(0,0,0,.06); color: var(--suave); transition: transform .25s; }
+.seta-retratil.aberta { transform: rotate(180deg); }
+.card.premio .seta-retratil { background: var(--grafite); color: var(--limao); }
+.card.premio[role="button"], .card.mapa[role="button"] { cursor: pointer; }
+.premio-corpo .seta-retratil { margin-left: auto; align-self: flex-start; }
+.premio-editar { position: absolute; right: 12px; top: 12px; display: inline-flex; align-items: center; gap: 5px; background: rgba(17,17,17,.82); color: #fff; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; }
+
+.card.premio.mini { flex-direction: row; align-items: center; gap: 12px; padding: 12px 12px 12px 12px; }
+.premio-mini-foto { width: 60px; height: 60px; border-radius: 16px; overflow: hidden; flex-shrink: 0; background: var(--grafite); color: var(--limao); display: grid; place-items: center; }
+.premio-mini-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.premio-mini-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.premio-mini-texto small { font-size: 11px; font-weight: 800; color: var(--limao); text-transform: uppercase; letter-spacing: .04em; }
+.premio-mini-texto strong { font-size: 16px; font-weight: 800; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.premio-mini-texto em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--cinza); }
+.premio-mini-barra { height: 6px; border-radius: 99px; background: var(--grafite); overflow: hidden; margin-top: 2px; }
+.premio-mini-barra i { display: block; height: 100%; background: var(--limao); border-radius: 99px; }
+.premio-mini-num { display: flex; flex-direction: column; align-items: center; line-height: 1; flex-shrink: 0; }
+.premio-mini-num strong { font-size: 34px; font-weight: 800; color: var(--limao); letter-spacing: -0.03em; }
+.premio-mini-num small { font-size: 12px; font-weight: 700; color: var(--cinza); margin-top: 3px; }
+
+.card.mapa.mini { flex-direction: row; align-items: center; gap: 12px; text-align: left; }
+.mapa-mini-corpos { display: flex; gap: 2px; width: 84px; flex-shrink: 0; }
+.mapa-mini-corpos > div { width: 50%; }
+.mapa-mini-corpos svg { width: 100%; height: auto; display: block; }
+.mapa-mini-texto { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.mapa-mini-texto strong { font-size: 16px; font-weight: 800; }
+.mapa-topo-dir { display: inline-flex; align-items: center; gap: 8px; }

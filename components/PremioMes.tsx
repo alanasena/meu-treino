@@ -5,7 +5,8 @@ import { Dados } from "@/lib/tipos";
 import { hojeISO, mesDe, premioDoMes } from "@/lib/armazenamento";
 import { treinosNoMes } from "@/lib/conquistas";
 import { salvarMidia, apagarMidia, prepararArquivo, pedirArmazenamentoPersistente, useMidia } from "@/lib/midia";
-import { IconeImagem, IconeTrofeu, IconeLixo } from "./Icones";
+import { IconeImagem, IconeTrofeu, IconeLixo, IconeBaixo, IconeLapis } from "./Icones";
+import { useAberto } from "@/lib/abertos";
 
 type Props = { dados: Dados; atualizar: (fn: (d: Dados) => Dados) => void; compacto?: boolean };
 
@@ -23,6 +24,7 @@ export default function PremioMes({ dados, atualizar }: Props) {
   const pct = Math.min(1, feitos / Math.max(premio.meta, 1));
   const foto = useMidia(premio.foto);
   const [editando, setEditando] = useState(false);
+  const [aberto, alternar] = useAberto("premio");
   const batida = faltam === 0;
 
   const R = 46;
@@ -39,32 +41,56 @@ export default function PremioMes({ dados, atualizar }: Props) {
     );
   }
 
+  const falta = batida ? "Meta batida! Hora de cobrar seu prêmio" : faltam === 1 ? "Falta só 1 treino!" : `Faltam ${faltam} treinos`;
+
   return (
     <>
-      <button className={`card premio ${batida ? "batida" : ""}`} onClick={() => setEditando(true)}>
-        <div className="premio-foto">
-          {foto ? <img src={foto} alt="" /> : <span className="premio-sem-foto"><IconeImagem size={30} /></span>}
-          <span className="etiqueta limao premio-etiqueta"><IconeTrofeu size={13} /> Prêmio de {nomeMes(mes)}</span>
-        </div>
-        <div className="premio-corpo">
-          <div className="premio-anel">
-            <svg viewBox="0 0 110 110">
-              <circle cx="55" cy="55" r={R} className="premio-trilho" />
-              <circle cx="55" cy="55" r={R} className="premio-progresso" strokeDasharray={VOLTA} strokeDashoffset={VOLTA * (1 - pct)} />
-            </svg>
-            <span>
-              <strong>{feitos}</strong>
-              <small>de {premio.meta}</small>
-            </span>
+      {!aberto ? (
+        // fechadinho: foto pequena, nome e o "X de 18" bem grande
+        <button className={`card premio mini ${batida ? "batida" : ""}`} onClick={alternar}>
+          <span className="premio-mini-foto">
+            {foto ? <img src={foto} alt="" /> : <IconeTrofeu size={22} />}
+          </span>
+          <span className="premio-mini-texto">
+            <small>Prêmio de {nomeMes(mes)}</small>
+            <strong>{premio.nome}</strong>
+            <span className="premio-mini-barra"><i style={{ width: `${pct * 100}%` }} /></span>
+            <em>{falta}</em>
+          </span>
+          <span className="premio-mini-num">
+            <strong>{feitos}</strong>
+            <small>de {premio.meta}</small>
+          </span>
+          <span className="seta-retratil"><IconeBaixo size={16} /></span>
+        </button>
+      ) : (
+        <div className={`card premio ${batida ? "batida" : ""}`} role="button" onClick={alternar}>
+          <div className="premio-foto">
+            {foto ? <img src={foto} alt="" /> : <span className="premio-sem-foto"><IconeImagem size={30} /></span>}
+            <span className="etiqueta limao premio-etiqueta"><IconeTrofeu size={13} /> Prêmio de {nomeMes(mes)}</span>
+            <button className="premio-editar" onClick={(e) => { e.stopPropagation(); setEditando(true); }}>
+              <IconeLapis size={14} /> Editar
+            </button>
           </div>
-          <div className="premio-texto">
-            <strong className="premio-nome">{premio.nome}</strong>
-            <span className="premio-falta">
-              {batida ? "Meta batida! Hora de cobrar seu prêmio" : faltam === 1 ? "Falta só 1 treino!" : `Faltam ${faltam} treinos`}
-            </span>
+          <div className="premio-corpo">
+            <div className="premio-anel">
+              <svg viewBox="0 0 110 110">
+                <circle cx="55" cy="55" r={R} className="premio-trilho" />
+                <circle cx="55" cy="55" r={R} className="premio-progresso" strokeDasharray={VOLTA} strokeDashoffset={VOLTA * (1 - pct)} />
+              </svg>
+              <span>
+                <strong>{feitos}</strong>
+                <small>de {premio.meta}</small>
+              </span>
+            </div>
+            <div className="premio-texto">
+              <strong className="premio-nome">{premio.nome}</strong>
+              <span className="premio-falta">{falta}</span>
+            </div>
+            <span className="seta-retratil aberta"><IconeBaixo size={16} /></span>
           </div>
         </div>
-      </button>
+      )}
       {editando && <EditarPremio dados={dados} atualizar={atualizar} mes={mes} fechar={() => setEditando(false)} />}
     </>
   );

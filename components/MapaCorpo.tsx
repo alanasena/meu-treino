@@ -3,6 +3,8 @@
 import Model, { IExerciseData, Muscle } from "react-body-highlighter";
 import { Dados, Grupo } from "@/lib/tipos";
 import { seriesDaSemana, NOME_GRUPO } from "@/lib/conquistas";
+import { useAberto } from "@/lib/abertos";
+import { IconeBaixo } from "./Icones";
 
 // Cada grupo do app vira os músculos do desenho
 const MUSCULOS: Record<Grupo, Muscle[]> = {
@@ -31,12 +33,31 @@ export default function MapaCorpo({ dados }: { dados: Dados }) {
 
   const treinados = (Object.keys(MUSCULOS) as Grupo[]).filter((g) => (series[g] ?? 0) > 0);
   const faltando = (Object.keys(MUSCULOS) as Grupo[]).filter((g) => !series[g]);
+  const [aberto, alternar] = useAberto("mapa");
+
+  if (!aberto) {
+    // fechadinho: os dois bonequinhos pequenos do lado do título
+    return (
+      <button className="card mapa mini" onClick={alternar}>
+        <span className="mapa-mini-corpos">
+          <Model data={data} type="anterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+          <Model data={data} type="posterior" bodyColor="#e6e6de" highlightedColors={CORES} style={{ width: "100%" }} />
+        </span>
+        <span className="mapa-mini-texto">
+          <strong>Músculos da semana</strong>
+          <span className="sub">{treinados.length} de 11 grupos treinados</span>
+          <span className="dica-pequena">Toque pra ver maior</span>
+        </span>
+        <span className="seta-retratil"><IconeBaixo size={16} /></span>
+      </button>
+    );
+  }
 
   return (
-    <div className="card mapa">
+    <div className="card mapa" role="button" onClick={alternar}>
       <div className="card-linha">
         <strong>Músculos da semana</strong>
-        <span className="sub">{treinados.length}/11 grupos</span>
+        <span className="sub mapa-topo-dir">{treinados.length}/11 grupos <span className="seta-retratil aberta"><IconeBaixo size={16} /></span></span>
       </div>
       <div className="mapa-corpos">
         <figure>
