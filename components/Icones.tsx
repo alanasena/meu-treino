@@ -162,3 +162,10 @@ export const IconeTexto = ({ size = 20 }: P) => (
     <path d="M5 6h14M5 11h14M5 16h9" />
   </svg>
 );
+
+export const IconeGrafico = ({ size = 24 }: P) => (
+  <svg {...base(size)}>
+    <path d="M3 19h18M5 15l4.5-4.5 3.5 3 6-6.5" />
+    <path d="M15 7h4v4" />
+  </svg>
+);

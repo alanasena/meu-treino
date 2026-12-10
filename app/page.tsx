@@ -11,11 +11,12 @@ import Treinando, { Resumo } from "@/components/Treinando";
 import Calendario from "@/components/Calendario";
 import MeusTreinos from "@/components/MeusTreinos";
 import Conquistas from "@/components/Conquistas";
+import Evolucao from "@/components/Evolucao";
 import { calcularMedalhas } from "@/lib/conquistas";
 import RegistrarOffline from "@/components/RegistrarOffline";
-import { IconeHalter, IconeCalendario, IconeLista, IconeTrofeu } from "@/components/Icones";
+import { IconeHalter, IconeCalendario, IconeLista, IconeTrofeu, IconeGrafico } from "@/components/Icones";
 
-type Aba = "inicio" | "treino" | "constancia" | "conquistas" | "meus";
+type Aba = "inicio" | "treino" | "constancia" | "evolucao" | "conquistas" | "meus";
 
 export default function Home() {
   const [dados, setDados] = useState<Dados | null>(null);
@@ -133,6 +134,7 @@ export default function Home() {
       )}
       {aba === "treino" && !dados.ativo && <Inicio dados={dados} atualizar={atualizar} comecar={comecar} continuar={() => setAba("treino")} />}
       {aba === "constancia" && <Calendario dados={dados} atualizar={atualizar} />}
+      {aba === "evolucao" && <Evolucao dados={dados} atualizar={atualizar} />}
       {aba === "conquistas" && <Conquistas dados={dados} atualizar={atualizar} />}
       {aba === "meus" && <MeusTreinos dados={dados} atualizar={atualizar} />}
       <RegistrarOffline />
@@ -146,6 +148,10 @@ export default function Home() {
           <button className={aba === "constancia" ? "on" : ""} onClick={() => setAba("constancia")}>
             <IconeCalendario size={22} />
             <span>Constância</span>
+          </button>
+          <button className={aba === "evolucao" ? "on" : ""} onClick={() => setAba("evolucao")}>
+            <IconeGrafico size={22} />
+            <span>Evolução</span>
           </button>
           <button className={aba === "conquistas" ? "on" : ""} onClick={() => setAba("conquistas")}>
             <IconeTrofeu size={22} />

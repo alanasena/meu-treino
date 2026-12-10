@@ -15,6 +15,7 @@ export function dadosIniciais(): Dados {
     premios: {},
     desafios: [],
     medalhasVistas: [],
+    medidas: [],
   };
 }
 

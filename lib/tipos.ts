@@ -71,6 +71,17 @@ export type Premio = { nome: string; foto?: string; meta: number }; // foto: cha
 
 export type Desafio = { id: string; dias: number; inicio: string; meta: number };
 
+// Peso e medidas (cm), todas opcionais
+export type Medida = {
+  id: string;
+  data: string;
+  peso?: number;
+  cintura?: number;
+  quadril?: number;
+  coxa?: number;
+  braco?: number;
+};
+
 export type Dados = {
   treinos: DiaTreino[];
   historico: Registro[];
@@ -81,4 +92,5 @@ export type Dados = {
   premios: Record<string, Premio>; // por mês: "2026-12"
   desafios: Desafio[]; // o último é o atual
   medalhasVistas: string[];
+  medidas: Medida[];
 };
